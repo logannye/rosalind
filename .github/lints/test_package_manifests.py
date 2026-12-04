@@ -7,10 +7,38 @@ import tempfile
 import unittest
 
 LINTER = Path(__file__).with_name("package_manifests.py")
-ROOT = LINTER.resolve().parents[2]
 WASM = "crates/receipt-wasm/Cargo.toml"
 CORE = "crates/receipt/Cargo.toml"
-FILES = ("Cargo.toml", WASM, CORE, "xtask/Cargo.toml")
+# Mutants use a frozen manifest vocabulary so a legitimate upstream version bump
+# or alias cannot accidentally break the test author's string substitutions.
+FIXTURE = {
+    "Cargo.toml": """[workspace]
+members = ["crates/receipt", "xtask"]
+exclude = ["crates/receipt-wasm"]
+[features]
+[dependencies]
+rust-htslib = "=0.44.1"
+hts-sys = { version = "=2.2.0", default-features = false }
+idna_adapter = "=1.2.0"
+arrow-array = "=55.2.0"
+arrow-schema = "=55.2.0"
+arrow-ipc = { version = "=55.2.0", default-features = false }
+arrow-select = "=55.2.0"
+parquet = { version = "=55.2.0", features = ["arrow"] }
+[build-dependencies]
+jobserver = "=0.1.34"
+""",
+    WASM: """[workspace]
+[package.metadata.wasm-pack.profile.release]
+wasm-opt = false
+""",
+    CORE: """[dependencies]
+blake3 = "=1.8.2"
+""",
+    "xtask/Cargo.toml": """[dependencies]
+indexmap = "=2.7.1"
+""",
+}
 
 
 class PackagingLint(unittest.TestCase):
@@ -20,10 +48,10 @@ class PackagingLint(unittest.TestCase):
         """Apply a sequence of unique fixture substitutions, then invoke the unmodified production lint."""
         with tempfile.TemporaryDirectory() as tmp:
             folder = Path(tmp)
-            for path in FILES:
+            for path, contents in FIXTURE.items():
                 dest = folder / path
                 dest.parent.mkdir(parents=True, exist_ok=True)
-                dest.write_bytes((ROOT / path).read_bytes())
+                dest.write_text(contents)
             for path, old, new in edits:
                 dest = folder / path
                 raw = dest.read_text()
@@ -35,6 +63,67 @@ class PackagingLint(unittest.TestCase):
                 text=True,
                 timeout=10,
             )
+
+    def test_real_manifests(self):
+        """The real repository must satisfy the same CLI, independent of the frozen mutation fixtures."""
+        proc = subprocess.run(
+            [sys.executable, "-I", "-B", str(LINTER)],
+            capture_output=True,
+            text=True,
+            timeout=10,
+        )
+        self.assertEqual(0, proc.returncode, proc.stderr)
+
+    def test_legacy_build_dependency_tables(self):
+        """Cargo 2021 treats underscores as build deps, while dev-only dependencies may use native tools."""
+        core = FIXTURE[CORE]
+        for table in (
+            "build_dependencies",
+            "target.'cfg(unix)'.build_dependencies",
+            "build-dependencies",
+            "target.'cfg(unix)'.build-dependencies",
+            "dev_dependencies",
+            "target.'cfg(unix)'.dev-dependencies",
+        ):
+            with self.subTest(table=table):
+                body = (
+                    core
+                    + f'\n[{table}]\ncurrent_native = {{ package="hts-sys", version="=2.2.0" }}\n'
+                )
+                result = self.run_case([(CORE, core, body)])
+                if "build" in table:
+                    self.assertEqual(1, result.returncode)
+                    self.assertIn(
+                        f"{CORE}:{len(body.splitlines())}: PKG003", result.stderr
+                    )
+                else:
+                    self.assertEqual(0, result.returncode, result.stderr)
+
+    def test_known_abi_pair_and_workspace_conflict(self):
+        """Reject the documented incompatible native pair and literal member conflict; alternatives still pass."""
+        sys_pin = (
+            "Cargo.toml",
+            'hts-sys = { version = "=2.2.0"',
+            'hts-sys = { version = "=2.2.1"',
+        )
+        bad = self.run_case([sys_pin])
+        self.assertIn("PKG004 avoid the incompatible rust-htslib", bad.stderr)
+        self.assertEqual(1, bad.returncode)
+        permitted = self.run_case([sys_pin, ("Cargo.toml", '"=0.44.1"', '"=0.45.0"')])
+        self.assertEqual(0, permitted.returncode, permitted.stderr)
+        for member, allowed in (("crates/receipt-wasm", False), ("crates/*", True)):
+            result = self.run_case(
+                [
+                    (
+                        "Cargo.toml",
+                        'members = ["crates/receipt", "xtask"]',
+                        f'members = ["{member}"]',
+                    )
+                ]
+            )
+            self.assertEqual(allowed, result.returncode == 0, result.stderr)
+            if not allowed:
+                self.assertIn("PKG001 remove the explicit", result.stderr)
 
     def test_rejects_observable_violations(self):
         """Each mutant changes parsed semantics and must identify the affected contract and its repair."""
@@ -93,7 +182,7 @@ class PackagingLint(unittest.TestCase):
 
     def test_target_and_alias_dependency_has_an_editable_location(self):
         """A renamed native package in target-specific build dependencies still reaches the leaf crate."""
-        original = (ROOT / CORE).read_text()
+        original = FIXTURE[CORE]
         marker = """\n[target.'cfg(unix)'.build-dependencies]\nbackend = { package = "hts-sys", version = "2" }\n"""
         result = self.run_case([(CORE, original, original + marker)])
         self.assertEqual(1, result.returncode)
@@ -103,7 +192,7 @@ class PackagingLint(unittest.TestCase):
 
     def test_valid_neighbors_pass(self):
         """Allow true development-only deps, aligned major upgrades, aliases and inherited exact requirements."""
-        core = (ROOT / CORE).read_text()
+        core = FIXTURE[CORE]
         edits = [
             (CORE, core, core + '\n[dev-dependencies]\nproptest = "1"\n'),
             (

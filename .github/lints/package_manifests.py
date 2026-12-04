@@ -114,6 +114,15 @@ def check(root):
             "PKG001",
             f"exclude {WASM} from the native workspace",
         )
+    members = value_at(root_doc, ("workspace", "members")) or []
+    if any(isinstance(m, str) and Path(m).as_posix() == WASM for m in members):
+        report(
+            "Cargo.toml",
+            ("workspace",),
+            "members",
+            "PKG001",
+            f"remove the explicit {WASM} member; Cargo gives literal membership precedence over exclusion",
+        )
     wasm_doc = docs[WASM + "/Cargo.toml"]
     if not isinstance(wasm_doc.get("workspace"), dict) or "workspace" in wasm_doc.get(
         "package", {}
@@ -141,7 +150,8 @@ def check(root):
         (("target", t), v) for t, v in receipt.get("target", {}).items()
     ]
     for prefix, group in sections:
-        for kind in ("dependencies", "build-dependencies"):
+        # Cargo 2021 also recognizes the historical underscore spelling at both scopes.
+        for kind in ("dependencies", "build-dependencies", "build_dependencies"):
             for name, spec in group.get(kind, {}).items():
                 package, _ = resolved(name, spec, shared)
                 if package != "blake3":
@@ -167,6 +177,23 @@ def check(root):
                         "PKG004",
                         f"give {package} a direct exact =X.Y.Z compatibility pin and qualify upgrades on the affected target",
                     )
+
+    abi_names = ("rust-htslib", "hts-sys")
+    abi = [dependency(root_doc.get("dependencies"), n, shared) for n in abi_names]
+    versions = [
+        v.strip().removeprefix("=").strip().split("+")[0]
+        if isinstance(v, str)
+        else None
+        for _, v in abi
+    ]
+    if versions == ["0.44.1", "2.2.1"]:
+        report(
+            "Cargo.toml",
+            ("dependencies",),
+            abi[1][0],
+            "PKG004",
+            "avoid the incompatible rust-htslib 0.44.1 / hts-sys 2.2.1 ABI pair; use the qualified 2.2.0 pin or qualify a new pair on macOS arm64",
+        )
 
     majors = {}
     for package in ARROW:
@@ -210,6 +237,10 @@ def main():
         return 1
     if issues:
         print("\n".join(issues), file=sys.stderr)
+        print(
+            "After repairing the manifests, rerun python3 -I -B .github/lints/package_manifests.py",
+            file=sys.stderr,
+        )
     else:
         print("Package manifest contracts passed (PKG001–PKG005).")
     return int(bool(issues))
