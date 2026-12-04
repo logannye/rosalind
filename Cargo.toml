@@ -30,8 +30,6 @@ exclude = [
 
 [workspace]
 members = ["crates/receipt", "crates/build-info", "xtask"]
-# The wasm-bindgen verifier is its own standalone crate (built via wasm-pack), kept
-# out of this workspace so the normal build/test/clippy loop is unaffected.
 exclude = ["crates/receipt-wasm"]
 
 # Published as `rosalind-bio` (the bare `rosalind` crate is an unrelated, dormant
@@ -50,8 +48,6 @@ name = "rosalind"
 path = "src/main.rs"
 
 [dependencies]
-# Reproducibility receipt model + offline verification, factored into a leaf crate
-# with no htslib (std + blake3 only) so the verifier can compile to wasm.
 rosalind-receipt = { path = "crates/receipt", version = "0.3.0" }
 # OS bindings (read-only mmap of large reference/index files; peak-RSS readout)
 libc = "0.2"
@@ -71,14 +67,8 @@ tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 clap = { version = "=4.5.51", features = ["derive"] }
 # BAM/VCF output
 rust-htslib = { version = "=0.44.1", default-features = false, features = ["bzip2", "lzma"] }
-# Pin the tested native ABI for fresh downstream dependency resolution as well
-# as this workspace's lockfile. hts-sys 2.2.1 changed generated C field/types and
-# does not compile with rust-htslib 0.44.1 on macOS arm64.
 hts-sys = { version = "=2.2.0", default-features = false }
-# Fresh downstream crates must also resolve on Rust 1.83. Newer idna adapters
-# pull ICU 2.3/edition 2024 through htslib's URL dependency; this adapter uses ICU 1.
 idna_adapter = "=1.2.0"
-# Canonical uncompressed Arrow IPC feature streams (pinned for byte stability).
 arrow-array = "=55.2.0"
 arrow-schema = "=55.2.0"
 arrow-ipc = { version = "=55.2.0", default-features = false }
@@ -86,14 +76,12 @@ arrow-select = "=55.2.0"
 # Versioned native evidence dataset descriptors (receipt schemas remain unchanged).
 serde = { version = "=1.0.228", features = ["derive"] }
 serde_json = "=1.0.150"
-# Deterministic bounded partition export, sharing the pinned Arrow major version.
 parquet = { version = "=55.2.0", default-features = false, features = ["arrow"] }
 
 [dev-dependencies]
 proptest = "1.4"
 
 [build-dependencies]
-# jobserver 0.1.35 pulls getrandom 0.4, whose manifest requires newer Cargo/Rust.
 jobserver = "=0.1.34"
 rosalind-build-info = { path = "crates/build-info", version = "0.1.0" }
 

@@ -405,6 +405,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+      - name: Lint package manifests and exercise their negative controls
+        run: |
+          python3 -I -B .github/lints/package_manifests.py
+          python3 -I -B -m unittest discover -s .github/lints -p 'test_package_manifests.py'
       - uses: dtolnay/rust-toolchain@4be7066ada62dd38de10e7b70166bc74ed198c30 # stable
       - name: Install pinned workflow linters
         run: |
