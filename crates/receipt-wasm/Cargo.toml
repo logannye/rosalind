@@ -1,5 +1,3 @@
-# Standalone (its own [workspace]) so the main Rosalind workspace and its CI are
-# untouched; built only via `wasm-pack`. See web/verify/README.md.
 [package]
 name = "rosalind-receipt-wasm"
 version = "0.1.0"
@@ -19,7 +17,5 @@ rosalind-receipt = { path = "../receipt" }
 wasm-bindgen = "0.2"
 blake3 = "=1.8.2"
 
-# wasm-opt adds a second architecture-dependent transformation. Keep the
-# canonical Linux/amd64 Rust/wasm-bindgen bundle directly reproducible in CI.
 [package.metadata.wasm-pack.profile.release]
 wasm-opt = false
