@@ -1,0 +1,5 @@
+name	min_score_milli	min_nights
+initial	500	3
+stricter	800	3
+high	900	3
+single	900	1

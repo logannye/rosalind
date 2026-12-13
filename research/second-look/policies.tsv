@@ -1,0 +1,6 @@
+name	bq	mapq	min_depth	min_alt	min_strand	min_fraction
+original	20	20	1	2	0	1/50
+stricter	30	40	1	2	0	1/50
+strands	30	40	10	3	1	0
+exclusion	93	254	1	2	0	1/50
+singleton	30	40	1	1	0	0

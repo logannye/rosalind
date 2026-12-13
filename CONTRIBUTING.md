@@ -5,6 +5,28 @@ Start with [architecture](ARCHITECTURE.md), [semantics](docs/SEMANTICS.md) and
 [builder quickstart](docs/builder-quickstart.md). Current evidence source/candidate
 APIs are unpublished; public stable v0.1.0 predates them.
 
+## Make a first contribution with plain Python
+
+Run the [walkthrough](docs/start-here.md), then try the
+[small analyzer](examples/second-look-builder/README.md). A useful first
+change is to add a new statistic with an independently worked expected row.
+Include a measured zero, a missing position and a duplicate. Explain what
+the statistic counts and when it is undefined. Run these from the source root.
+
+```sh
+python3 examples/second-look-builder/demo.py
+python3 -m unittest discover -s examples/second-look-builder
+python3 -m unittest discover -s scripts -p test_second_look.py
+python3 -m unittest discover -s web/learn
+python3 scripts/onboarding.py check .
+```
+
+Include the revision, Python version, OS and observed result in your change.
+Use invented fixtures. Keep research data, identifying paths, notebooks with
+private outputs, receipts and participant records outside the repository.
+For feedback on a problem, share a minimal synthetic reproducer and where
+the documentation first differed from what you saw.
+
 ## Build and validate
 
 ```sh

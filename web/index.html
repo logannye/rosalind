@@ -1,131 +1,272 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Rosalind — reusable genomic evidence</title>
-<meta name="description" content="Exact short-read evidence, reusable datasets and bounded custom analyzers, with explicit scientific semantics and verifiable artifacts. Explore the current Rosalind source candidate." />
-<style>
-  :root { color-scheme: dark; }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; padding: 3rem 1.25rem 5rem;
-    font: 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    background: #0b0e14; color: #c9d1d9; display: flex; flex-direction: column; align-items: center;
-  }
-  main { width: 100%; max-width: 760px; }
-  .eyebrow { color: #8b949e; letter-spacing: .08em; text-transform: uppercase; font-size: .8rem; margin: 0 0 .5rem; }
-  h1 { font-size: 2.4rem; line-height: 1.15; margin: 0 0 .75rem; color: #f0f6fc; }
-  h1 .accent { color: #2f81f7; }
-  .lede { font-size: 1.15rem; color: #c9d1d9; margin: 0 0 1.5rem; }
-  .install {
-    background: #0d1117; border: 1px solid #30363d; border-radius: 10px; padding: 1rem 1.1rem; margin: 0 0 1rem;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92rem; overflow-wrap: anywhere;
-  }
-  .install .c { color: #56d364; }
-  .install .muted { color: #8b949e; }
-  .cta { display: flex; gap: .6rem; flex-wrap: wrap; margin: 1.25rem 0 2.5rem; }
-  .btn {
-    text-decoration: none; border-radius: 8px; padding: .55rem 1rem; font-weight: 600; font-size: .95rem;
-    border: 1px solid #30363d; color: #c9d1d9; background: #161b22;
-  }
-  .btn.primary { background: #1f6feb; border-color: #1f6feb; color: #fff; }
-  .btn:hover { filter: brightness(1.15); }
-  h2 { font-size: 1.05rem; color: #f0f6fc; margin: 2.25rem 0 .6rem; }
-  .verbs { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .75rem; margin: 0 0 1rem; }
-  .verb { background: #0d1117; border: 1px solid #21262d; border-radius: 8px; padding: .8rem .9rem; }
-  .verb b { color: #f0f6fc; display: block; }
-  .verb span { color: #8b949e; font-size: .88rem; }
-  .pillars { list-style: none; padding: 0; margin: 0; }
-  .pillars li { padding: .5rem 0; border-top: 1px solid #21262d; }
-  .pillars li:first-child { border-top: none; }
-  .pillars b { color: #f0f6fc; }
-  .demos { display: flex; gap: .6rem; flex-wrap: wrap; }
-  .demos a { color: #2f81f7; text-decoration: none; border: 1px solid #21262d; border-radius: 8px; padding: .5rem .8rem; font-size: .92rem; }
-  .demos a:hover { border-color: #2f81f7; }
-  .scope { margin-top: 2.5rem; padding: 1rem 1.1rem; border: 1px solid #21262d; border-radius: 8px; background: #0d1117; font-size: .9rem; color: #8b949e; }
-  .scope b { color: #c9d1d9; }
-  code { background: #161b22; padding: .08em .35em; border-radius: 4px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .9em; }
-  footer { margin-top: 2.5rem; color: #6e7681; font-size: .85rem; }
-  a { color: #2f81f7; }
-</style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="x-dns-prefetch-control" content="off" />
+  <meta name="description" content="Explore how revised quality thresholds change single-base candidate screens. Try Rosalind Second Look offline, then build on reusable genomic evidence." />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'" />
+  <title>Rosalind | Reusable genomic evidence</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --paper: #f6f8fb; --panel: #fefefe; --ink: #132237; --text: #394c62;
+      --rule: #cdd7e3; --accent: #174fa5; --tint: #e9f1fc; --other: #d5deea;
+      --mono: ui-monospace, Menlo, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #0c121c; --panel: #121d2c; --ink: #eef5fc; --text: #b8c9da;
+        --rule: #354860; --accent: #91c2ff; --tint: #1a3351; --other: #394b61;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: auto; width: min(74rem, 92%); background: var(--paper); color: var(--text);
+      font: 1rem/1.55 system-ui, sans-serif; font-variant-numeric: tabular-nums;
+    }
+    h1, h2, h3, p, figure, fieldset { margin: 0; }
+    h1, h2, .brand { font: 400 2.375rem/1.1 Georgia, serif; letter-spacing: -.04em; }
+    h1, h2, h3, strong, .brand { color: var(--ink); }
+    h1 { font-size: clamp(3rem, 5.1vw, 4.25rem); }
+    h1, h2 { text-wrap: balance; }
+    h3 { font-size: 1.125rem; }
+    p { max-width: 62ch; overflow-wrap: anywhere; }
+    a { color: var(--accent); text-underline-offset: .22em; }
+    a:hover { text-decoration-thickness: 2px; }
+    :focus-visible, input:focus-visible + label { outline: 3px solid var(--accent); outline-offset: 4px; }
+    .skip:not(:focus), .sr, input { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+    header, nav, .actions, footer, .figure-head { display: flex; align-items: center; flex-wrap: wrap; gap: 1.5rem; }
+    header, footer, .figure-head { justify-content: space-between; }
+    header { padding: 1rem 0; border-bottom: 1px solid var(--rule); }
+    .brand { font-size: 1.875rem; font-weight: bold; }
+    nav, .actions { font-size: .9375rem; font-weight: 600; }
+    nav a { color: var(--text); text-decoration: none; padding-block: .5rem; }
+    nav a:hover { color: var(--accent); text-decoration: underline; }
+    .intro {
+      display: grid; grid-template-columns: 4fr 5fr; gap: 5%; align-items: center;
+      padding-block: clamp(2rem, 5vw, 4.5rem);
+    }
+    .lead { margin: 1.25rem 0 1.75rem; font-size: 1.1875rem; max-width: 37ch; }
+    .eyebrow { color: var(--accent); font: 600 .8125rem var(--mono); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 1rem; }
+    .primary { padding: .75rem 1.25rem; background: var(--accent); color: var(--panel); text-decoration: none; border-radius: .375rem; }
+    .primary:hover { background: var(--ink); }
+    .primary:active { transform: translateY(1px); }
+    figure {
+      border: 1px solid var(--rule); border-radius: .75rem; background: var(--panel);
+      padding: clamp(1rem, 2vw, 2rem); min-width: 0;
+    }
+    .figure-head { margin-bottom: 1rem; gap: .5rem; }
+    .figure-head h2 { font: 650 1.125rem system-ui, sans-serif; letter-spacing: -.02em; }
+    .figure-head span, code { font: .875rem/1.5 var(--mono); }
+    fieldset { border: 0; padding: 0; min-width: 0; font-size: .875rem; }
+    label {
+      display: inline-grid; place-items: center; width: calc(50% - .25rem); min-height: 2.75rem;
+      cursor: pointer; color: var(--text); font-weight: 600; background: var(--paper);
+      border: 1px solid var(--text); border-radius: .375rem;
+    }
+    label:hover { background: var(--tint); }
+    input:checked + label {
+      background: var(--accent); color: var(--panel); border-color: var(--accent);
+      text-decoration: underline; text-underline-offset: .25em;
+    }
+    #higher_quality:checked ~ .comparison [data-policy="one_read"],
+    #one_read:checked ~ .comparison [data-policy="higher_quality"] { display: none; }
+    .threshold { margin-top: 1rem; }
+    table { border-collapse: collapse; width: 100%; text-align: left; margin-block: .75rem; }
+    th, td { padding: .625rem 0; }
+    thead { font-size: .8125rem; }
+    thead th, tbody tr { border-bottom: 1px solid var(--rule); }
+    tbody th { font: 600 .9375rem var(--mono); }
+    td { font-size: .9375rem; color: var(--ink); }
+    td:last-child, th:last-child { text-align: right; width: 24%; font-weight: 600; }
+    .gain, .lost, .open { color: var(--accent); }
+    .reads { display: flex; flex-wrap: wrap; gap: .125rem; margin-top: .25rem; font: .8125rem/1.25rem var(--mono); }
+    .reads b, .reads i { text-align: center; border-radius: .1875rem; width: 1.125rem; }
+    .reads b { color: var(--panel); background: var(--accent); }
+    .reads i { font-style: normal; color: var(--ink); background: var(--other); }
+    .result { color: var(--ink); font-weight: 600; }
+    .result span { display: inline-block; min-width: 4.5rem; }
+    .result:first-child { color: var(--text); font-weight: 400; }
+    figcaption { margin-top: .5rem; font-size: .875rem; }
+    .notes, .getting-started, .resources { padding-block: 2.5rem; border-top: 1px solid var(--rule); }
+    .notes, .getting-started { display: grid; grid-template-columns: 4fr 5fr; gap: 5%; }
+    .notes p, .getting-started p, .resources p { margin-top: .75rem; }
+    .notes p:first-child { margin-top: 0; }
+    #command {
+      display: block; background: var(--tint); color: var(--ink); padding: 1.125rem;
+      border-radius: .375rem; overflow-wrap: anywhere; text-wrap: balance; user-select: all;
+    }
+    .paths { display: grid; grid-template-columns: 1fr 1fr; gap: 1.75rem 6%; margin-top: 2rem; }
+    .paths p, footer { font-size: .9375rem; }
+    footer { border-top: 1px solid var(--rule); padding: 2rem 0 3rem; }
+    @media (max-width: 62rem) {
+      body { width: min(90%, 42rem); }
+      .intro, .notes, .getting-started { grid-template-columns: 1fr; gap: 1.5rem; }
+      .lead { max-width: 50ch; }
+      h1 { font-size: clamp(2.25rem, 11vw, 3.5rem); }
+      .actions { gap: 1rem; }
+    }
+    @media (max-width: 42rem) {
+      .paths { grid-template-columns: 1fr; }
+      header, nav { gap: .875rem; }
+      nav { font-size: .875rem; }
+      .lead { font-size: 1.0625rem; }
+      h2 { font-size: 2rem; }
+      .notes, .getting-started, .resources { padding-block: 2rem; }
+      .intro { gap: 2rem; }
+      .figure-head span { font-size: .8125rem; }
+    }
+    @media (max-width: 30rem) {
+      header { gap: .25rem; }
+      nav { width: 100%; justify-content: space-between; gap: .5rem; }
+      figure { margin-inline: -.5rem; padding: .875rem; }
+      td, th { overflow-wrap: anywhere; }
+      td, tbody th { font-size: .8125rem; }
+      .reads { font: .6875rem/1rem var(--mono); gap: 1px; }
+      .reads b, .reads i { width: .8125rem; }
+      td:last-child { width: 28%; }
+      .gain span, .lost span { display: none; }
+      .actions { font-size: .875rem; }
+      .result { font-size: .8125rem; }
+      .result span { min-width: 3.5rem; }
+    }
+    @media (forced-colors: active) {
+      input:checked + label { outline: 2px solid Highlight; outline-offset: -4px; }
+    }
+  </style>
 </head>
 <body>
-<main>
-  <p class="eyebrow">Rust library · CLI · Python interface</p>
-  <h1>Evidence you can <span class="accent">build on</span>.</h1>
-  <p class="lede">
-    Turn candidate SNVs or target intervals into exact read evidence. Reuse saved
-    datasets for new questions, build your own bounded reducers, and verify how
-    each artifact was produced.
-  </p>
-
-  <div class="scope" style="margin-top: 0; margin-bottom: 1.5rem;">
-    <b>Current source / unpublished evidence candidate.</b> Exact evidence, panel QC,
-    portable datasets and the managed analyzer SDK are implemented and tested in
-    the development tree. Public stable <b>v0.1.0</b> predates these capabilities.
-    <a href="https://github.com/logannye/rosalind/blob/main/docs/implementation-status.md">Read implementation and release status</a>.
+<a href="#content" class="skip">Skip to example</a>
+<header>
+  <span class="brand">Rosalind</span>
+  <nav aria-label="Main">
+    <a href="#results">Results</a>
+    <a href="#guides">Guides</a>
+    <a href="#verify">Verify</a>
+    <a href="https://github.com/logannye/rosalind">GitHub ↗</a>
+  </nav>
+</header>
+<main id="content">
+  <div class="intro">
+    <div>
+      <p class="eyebrow">Genomic evidence / Second Look</p>
+      <h1>Which candidates still pass?</h1>
+      <p class="lead">Save evidence from aligned DNA reads. Change the screening rules and see which candidates gain or lose support.</p>
+      <div class="actions">
+        <a href="#run" class="primary">Run locally</a>
+        <a href="https://github.com/logannye/rosalind/blob/codex/scientist-preview/docs/start-here.md">Read the guide ↗</a>
+      </div>
+    </div>
+    <figure aria-labelledby="figure-title">
+      <div class="figure-head">
+        <h2 id="figure-title">Try a revised screen</h2>
+        <span>Synthetic A → C</span>
+      </div>
+      <fieldset>
+        <legend class="sr">Compare the original screen with a revised rule</legend>
+        <input type="radio" id="higher_quality" name="rule" checked="checked" aria-describedby="strict" />
+        <label for="higher_quality">Higher quality</label>
+        <input type="radio" id="one_read" name="rule" aria-describedby="single" />
+        <label for="one_read">One read</label>
+        <div class="comparison">
+          <p class="threshold" id="strict" data-policy="higher_quality">Raise base quality from 20 to 30 and mapping quality from 20 to 40. Keep the minimum of two C reads and 50% support.</p>
+          <p class="threshold" id="single" data-policy="one_read">Raise base quality to 30 and mapping quality to 40. Allow a single C read at any fraction. Position 4 becomes unresolved.</p>
+          <table>
+            <caption class="sr">C reads out of all callable reads at each position on toy</caption>
+            <thead>
+              <tr><th scope="col">Site</th><th scope="col">Original</th><th scope="col">Revised</th><th scope="col">Outcome</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">1</th>
+                <td>2 of 5<span class="reads" aria-hidden="true"><b>C</b><b>C</b><i>A</i><i>A</i><i>A</i></span></td>
+                <td>2 of 2<span class="reads" aria-hidden="true"><b>C</b><b>C</b></span></td>
+                <td class="gain"><span aria-hidden="true">↑ </span>Gained</td>
+              </tr>
+              <tr>
+                <th scope="row">2</th>
+                <td>2 of 4<span class="reads" aria-hidden="true"><b>C</b><b>C</b><i>A</i><i>A</i></span></td>
+                <td>0 of 2<span class="reads" aria-hidden="true"><i>A</i><i>A</i></span></td>
+                <td class="lost"><span aria-hidden="true">↓ </span>Lost</td>
+              </tr>
+              <tr>
+                <th scope="row">3</th>
+                <td>0 depth</td><td>0 depth</td><td>Still fails</td>
+              </tr>
+              <tr>
+                <th scope="row">4</th>
+                <td>1 of 2<span class="reads" aria-hidden="true"><b>C</b><i>A</i></span></td>
+                <td>Unknown</td>
+                <td><span data-policy="higher_quality">Still fails</span><span class="open" data-policy="one_read">Unresolved</span></td>
+              </tr>
+            </tbody>
+          </table>
+          <div aria-live="polite" aria-atomic="true">
+            <p class="result" data-policy="original"><span>Original</span> 1 pass, 11 fail, 0 unresolved</p>
+            <p class="result" data-policy="higher_quality"><span>Revised</span> 1 pass, 11 fail, 0 unresolved</p>
+            <p class="result" data-policy="one_read"><span>Revised</span> 1 pass, 10 fail, 1 unresolved</p>
+          </div>
+        </div>
+      </fieldset>
+      <figcaption>The table shows C reads out of all callable reads. Totals include all 12 alternatives across four positions. G and T always fail.</figcaption>
+    </figure>
   </div>
-
-  <div class="cta">
-    <a class="btn primary" href="https://github.com/logannye/rosalind/blob/main/docs/researcher-quickstart.md">Analyze my data →</a>
-    <a class="btn" href="https://github.com/logannye/rosalind/blob/main/docs/builder-quickstart.md">Build an analyzer</a>
-    <a class="btn" href="https://github.com/logannye/rosalind">Source on GitHub</a>
-  </div>
-
-  <h2>One extraction, several useful outcomes</h2>
-  <div class="verbs">
-    <div class="verb"><b>Review candidates</b><span>Read counts, strand support and allele quality for supplied SNVs.</span></div>
-    <div class="verb"><b>Assess a panel</b><span>Target depth and breadth with uncovered bases in the denominator.</span></div>
-    <div class="verb"><b>Reuse evidence</b><span>Query saved positions without decoding the original alignments.</span></div>
-    <div class="verb"><b>Add a reducer</b><span>Keep your statistic; use the managed lifecycle and replay.</span></div>
-  </div>
-
-  <h2>Scientific meaning stays separate from scheduling</h2>
-  <ul class="pillars">
-    <li><b>Count every eligible observation.</b> Smaller admitted budgets can mean smaller tiles and more indexed I/O. Successful exact-evidence output does not change with budget, tile width or worker count.</li>
-    <li><b>Know what a number means.</b> Filters, sample scope, fields and counting rules are explicit. An unmeasured locus stays distinct from a stored zero-depth row.</li>
-    <li><b>Reuse verifiable artifacts.</b> Portable datasets, Arrow/TSV output, Parquet export and Python/R/SQL adapters let consumers build on saved evidence and its lineage.</li>
-  </ul>
-
-  <h2>Start from the current source</h2>
-  <div class="install">
-    <span class="c">git clone https://github.com/logannye/rosalind.git</span><br>
-    <span class="c">cd rosalind</span><br>
-    <span class="c">cargo build --locked --bin rosalind</span><br>
-    <span class="muted"># Rust 1.83+ and native build prerequisites are required.</span>
-  </div>
-  <p>Follow the <a href="https://github.com/logannye/rosalind/blob/main/README.md">source quickstart</a>
-    or <a href="https://github.com/logannye/rosalind/blob/main/docs/analyzer-sdk.md#build-prerequisites">build prerequisites</a>.
-    Registry downloads and <a href="https://github.com/logannye/rosalind/releases">public releases</a>
-    should be evaluated against their own published feature set.</p>
-
-  <h2>Understand and verify a result</h2>
-  <p class="demos">
-    <a href="./verify/">Inspect receipt integrity in your browser</a>
-    <a href="https://github.com/logannye/rosalind/blob/main/docs/reusable-evidence.md">Query and replay saved evidence</a>
-    <a href="https://github.com/logannye/rosalind/blob/main/docs/workflow-integration.md">Use Nextflow or Snakemake</a>
-  </p>
-  <p>The browser verifier inspects the receipt. Full artifact verification needs the
-    recorded files; byte replay reruns the operation with its dependencies. A receipt
-    is tamper-evident, not proof of authorship or biological accuracy.</p>
-
-  <div class="scope">
-    <b>Research scope.</b> This profile counts aligned read bases, not molecules;
-    overlapping mates count separately. It is not a clinical interpretation system,
-    UMI consensus engine or validated production caller. Resource admission and
-    sampled checks are cooperative: native decoders can allocate before a checkpoint,
-    including during CRAM validation. Existing Linux cgroup limits provide a separate
-    OS assurance. Representative performance and independent adoption remain explicit
-    validation goals.
-  </div>
-
-  <footer>
-    <a href="https://github.com/logannye/rosalind/blob/main/docs/SEMANTICS.md">Scientific semantics</a> ·
-    <a href="https://github.com/logannye/rosalind/blob/main/CONTRACT.md">Resource contract</a> ·
-    <a href="https://github.com/logannye/rosalind/blob/main/docs/ADOPTION_ROADMAP.md">Development roadmap</a><br>
-    Dual-licensed MIT OR Apache-2.0 · <a href="https://github.com/logannye/rosalind">github.com/logannye/rosalind</a>
-  </footer>
+  <section class="notes" id="results">
+    <div>
+      <h2>One pass each time. A different candidate.</h2>
+      <p>At position 1, both C reads survive while three A reads drop out. Support rises from 40% to 100%. At position 2, the filter removes both C reads.</p>
+    </div>
+    <div>
+      <p><strong>Zero depth.</strong> Position 3 was measured. No reads qualified, so it fails every screen.</p>
+      <p><strong>Unresolved.</strong> Position 4 started with only one C, so two are impossible. The saved quality summaries cannot tell us whether that C survived. Try the one-read rule.</p>
+      <p><strong>Unmeasured.</strong> In a <a href="https://github.com/logannye/rosalind/blob/codex/scientist-preview/research/second-look/REVISIT.md">revised list</a>, position 5 falls outside the saved panel. It stays open under every rule and is excluded from the four-position totals.</p>
+    </div>
+  </section>
+  <section class="getting-started" id="run">
+    <div>
+      <h2>Run Second Look locally</h2>
+      <p>From the root of the <a href="https://github.com/logannye/rosalind/tree/codex/scientist-preview">preview checkout</a>, use Python 3.11 or 3.12 and a fresh output directory. The demo needs only the standard library.</p>
+    </div>
+    <div>
+      <code id="command">python3 scripts/second_look.py demo --out my-review</code>
+      <p>Open <code>my-review/panel/report.html</code>. In the same folder, check <code>decisions.tsv</code> for all 36 decisions. The two gaps in <code>my-review/revisit/gaps.bed</code> cover positions 4 and 5.</p>
+    </div>
+  </section>
+  <section id="guides" class="resources">
+    <h2>Work with your own evidence</h2>
+    <p>Keep the original inputs and settings. Saved summaries can answer some questions exactly. Others need a targeted recount from the original files. See the <a href="https://github.com/logannye/rosalind/blob/codex/scientist-preview/research/second-look/RESULTS.md">development comparison on one public sample</a>.</p>
+    <div class="paths">
+      <div>
+        <h3>Review a panel</h3>
+        <p><a href="https://github.com/logannye/rosalind/blob/main/docs/researcher-quickstart.md">Extract read evidence</a> with the native preview, then <a href="https://github.com/logannye/rosalind/blob/codex/scientist-preview/research/second-look/README.md">compare screening rules</a>. Use the <a href="https://github.com/logannye/rosalind/blob/codex/scientist-preview/research/second-look/FIELD_TRIAL.md">field trial guide</a> to test the workflow against your current method.</p>
+      </div>
+      <div>
+        <h3>Build a new analysis</h3>
+        <p>Start with the <a href="https://github.com/logannye/rosalind/tree/codex/scientist-preview/examples/second-look-builder/">Second Look builder example</a>. For native workflows, <a href="https://github.com/logannye/rosalind/blob/main/docs/builder-quickstart.md">build an analyzer</a> or <a href="https://github.com/logannye/rosalind/blob/main/docs/workflow-integration.md">integrate Nextflow or Snakemake</a>.</p>
+      </div>
+      <div id="verify">
+        <h3>Check a result</h3>
+        <p><a href="./verify/">Inspect receipt integrity</a> in your browser over HTTP(S). For a local copy, follow the <a href="https://github.com/logannye/rosalind/blob/main/web/verify/README.md">server instructions</a>. Full verification needs the files. <a href="https://github.com/logannye/rosalind/blob/main/docs/reusable-evidence.md">Replay</a> reruns the analysis. A receipt alone cannot prove authorship or accuracy.</p>
+      </div>
+      <div>
+        <h3>Understand the limits</h3>
+        <p>These research screens count aligned read bases. Overlapping mates count separately. They provide no genotype or clinical interpretation. Read the <a href="https://github.com/logannye/rosalind/blob/main/docs/SEMANTICS.md">counting rules</a> and <a href="https://github.com/logannye/rosalind/blob/main/CONTRACT.md">native resource contract</a>. The Python preview has no hard memory guarantee.</p>
+      </div>
+    </div>
+  </section>
 </main>
+<footer>
+  <p>Second Look runs from source. Stable v0.1.0 predates the evidence engine.
+    <a href="https://github.com/logannye/rosalind/blob/main/docs/implementation-status.md">Native implementation status</a>
+    and <a href="https://github.com/logannye/rosalind/releases">public releases</a>.
+    MIT or Apache-2.0.</p>
+  <nav aria-label="Project">
+    <a href="https://github.com/logannye/rosalind/blob/main/README.md">Native quickstart</a>
+    <a href="https://github.com/logannye/rosalind/blob/main/docs/analyzer-sdk.md#build-prerequisites">Prerequisites</a>
+    <a href="https://github.com/logannye/rosalind/blob/main/docs/ADOPTION_ROADMAP.md">Roadmap</a>
+  </nav>
+</footer>
 </body>
 </html>

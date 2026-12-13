@@ -1,0 +1,7 @@
+sample	request	contig	pos	ref	alt	duplicate_of	measurement	policies	unresolved	exact_counts	pass_min	pass_max	fraction_min	fraction_max
+SYNTHETIC	1	toy	2	A	C	.	measured	3	0	3	1	1	0	1/2
+SYNTHETIC	2	toy	1	A	G	.	measured	3	0	3	0	0	0	0
+SYNTHETIC	3	toy	3	A	C	.	zero_depth	3	0	3	0	0	.	.
+SYNTHETIC	4	toy	4	A	C	.	measured	3	1	1	0	1	.	.
+SYNTHETIC	5	toy	5	A	T	.	unmeasured	3	3	0	0	3	.	.
+SYNTHETIC	6	toy	2	A	C	1	measured	3	0	3	1	1	0	1/2

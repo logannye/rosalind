@@ -1,0 +1,909 @@
+{
+  "alleles_per_policy": 30000,
+  "arms": {
+    "0": {
+      "detailed_loci": 10000,
+      "detailed_observations": 344350,
+      "focus": {
+        "bytes": 30290,
+        "files": {
+          "decisions.tsv": {
+            "bytes": 13197,
+            "sha256": "6e6b26b80c018ba5ad1f5095f8709f1154f5240f8f2881819a921a50679a9899"
+          },
+          "remeasure.bed": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "report.html": {
+            "bytes": 14075,
+            "sha256": "3be22b8fd2aa182d765070d2b7abca9ed4e1ea33bfbdbeb66a1494dea3ceeb61"
+          },
+          "summary.json": {
+            "bytes": 3018,
+            "sha256": "6ec762658bcd1b3116651ec2404f48a370d4aef763ffc3b9fbf1e10aaefed34c"
+          }
+        },
+        "omitted_all_fail_alts": 29957
+      },
+      "loci": 10000,
+      "policies": {
+        "exclusion": {
+          "exact": 30000,
+          "fail": 30000,
+          "gained": 0,
+          "lost": 15,
+          "oracle_gained": 0,
+          "oracle_lost": 15,
+          "oracle_pass": 0,
+          "pass": 0,
+          "quality_only_gained": 0,
+          "quality_only_lost": 15,
+          "stable_fail": 29985,
+          "stable_pass": 0,
+          "unresolved": 0
+        },
+        "original": {
+          "exact": 30000,
+          "fail": 29985,
+          "gained": 0,
+          "lost": 0,
+          "oracle_gained": 0,
+          "oracle_lost": 0,
+          "oracle_pass": 15,
+          "pass": 15,
+          "quality_only_gained": 0,
+          "quality_only_lost": 0,
+          "stable_fail": 29985,
+          "stable_pass": 15,
+          "unresolved": 0
+        },
+        "singleton": {
+          "exact": 30000,
+          "fail": 29957,
+          "gained": 28,
+          "lost": 0,
+          "oracle_gained": 28,
+          "oracle_lost": 0,
+          "oracle_pass": 43,
+          "pass": 43,
+          "quality_only_gained": 0,
+          "quality_only_lost": 39,
+          "stable_fail": 29957,
+          "stable_pass": 15,
+          "unresolved": 0
+        },
+        "strands": {
+          "exact": 30000,
+          "fail": 29986,
+          "gained": 0,
+          "lost": 1,
+          "oracle_gained": 0,
+          "oracle_lost": 1,
+          "oracle_pass": 14,
+          "pass": 14,
+          "quality_only_gained": 0,
+          "quality_only_lost": 0,
+          "stable_fail": 29985,
+          "stable_pass": 14,
+          "unresolved": 0
+        },
+        "stricter": {
+          "exact": 30000,
+          "fail": 29985,
+          "gained": 0,
+          "lost": 0,
+          "oracle_gained": 0,
+          "oracle_lost": 0,
+          "oracle_pass": 15,
+          "pass": 15,
+          "quality_only_gained": 0,
+          "quality_only_lost": 0,
+          "stable_fail": 29985,
+          "stable_pass": 15,
+          "unresolved": 0
+        }
+      },
+      "query_outputs": {
+        "bytes": 9223904,
+        "files": {
+          "decisions.tsv": {
+            "bytes": 9206921,
+            "sha256": "8b981423f632c6044cb662f8d21e9b5aaa02462262131d5ecf92e63617983054"
+          },
+          "remeasure.bed": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "report.html": {
+            "bytes": 13968,
+            "sha256": "5d5444712d0ea2c9807e413058ae57c4771af929dbeeb832ca44eaa69dc5f86e"
+          },
+          "summary.json": {
+            "bytes": 3015,
+            "sha256": "8ef42e84101ef88935c8bddee6cf72a1eb122afb69223082066502e6cbf2d4a5"
+          }
+        }
+      },
+      "remeasure_loci": 0,
+      "retained": {
+        "bytes": 116092,
+        "files": {
+          "evidence.jsonl.gz": {
+            "bytes": 114434,
+            "sha256": "3cbc3f90ed463d98ca3ba3e23383b37aa6a92f9f422c23e83b553591420ff03d"
+          },
+          "manifest.json": {
+            "bytes": 1658,
+            "sha256": "8175d2aebb33dae72ebd3cecc414230324edc9952301b5f79fa4cd59fdff6563"
+          }
+        }
+      }
+    },
+    "1": {
+      "detailed_loci": 82,
+      "detailed_observations": 2870,
+      "focus": {
+        "bytes": 30327,
+        "files": {
+          "decisions.tsv": {
+            "bytes": 13197,
+            "sha256": "6e6b26b80c018ba5ad1f5095f8709f1154f5240f8f2881819a921a50679a9899"
+          },
+          "remeasure.bed": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "report.html": {
+            "bytes": 14118,
+            "sha256": "f3ed2c73917e5fd47f4a164d51d8dd4bbe1ad2507189730e51c80924e7228891"
+          },
+          "summary.json": {
+            "bytes": 3012,
+            "sha256": "a19a4d8637851a792cbf57ccfda31cc46608a92413cf2848913d857159120861"
+          }
+        },
+        "omitted_all_fail_alts": 29957
+      },
+      "loci": 10000,
+      "policies": {
+        "exclusion": {
+          "exact": 30000,
+          "fail": 30000,
+          "gained": 0,
+          "lost": 15,
+          "oracle_gained": 0,
+          "oracle_lost": 15,
+          "oracle_pass": 0,
+          "pass": 0,
+          "quality_only_gained": 0,
+          "quality_only_lost": 15,
+          "stable_fail": 29985,
+          "stable_pass": 0,
+          "unresolved": 0
+        },
+        "original": {
+          "exact": 30000,
+          "fail": 29985,
+          "gained": 0,
+          "lost": 0,
+          "oracle_gained": 0,
+          "oracle_lost": 0,
+          "oracle_pass": 15,
+          "pass": 15,
+          "quality_only_gained": 0,
+          "quality_only_lost": 0,
+          "stable_fail": 29985,
+          "stable_pass": 15,
+          "unresolved": 0
+        },
+        "singleton": {
+          "exact": 7452,
+          "fail": 29957,
+          "gained": 28,
+          "lost": 0,
+          "oracle_gained": 28,
+          "oracle_lost": 0,
+          "oracle_pass": 43,
+          "pass": 43,
+          "quality_only_gained": 0,
+          "quality_only_lost": 39,
+          "stable_fail": 29957,
+          "stable_pass": 15,
+          "unresolved": 0
+        },
+        "strands": {
+          "exact": 7452,
+          "fail": 29986,
+          "gained": 0,
+          "lost": 1,
+          "oracle_gained": 0,
+          "oracle_lost": 1,
+          "oracle_pass": 14,
+          "pass": 14,
+          "quality_only_gained": 0,
+          "quality_only_lost": 0,
+          "stable_fail": 29985,
+          "stable_pass": 14,
+          "unresolved": 0
+        },
+        "stricter": {
+          "exact": 7452,
+          "fail": 29985,
+          "gained": 0,
+          "lost": 0,
+          "oracle_gained": 0,
+          "oracle_lost": 0,
+          "oracle_pass": 15,
+          "pass": 15,
+          "quality_only_gained": 0,
+          "quality_only_lost": 0,
+          "stable_fail": 29985,
+          "stable_pass": 15,
+          "unresolved": 0
+        }
+      },
+      "query_outputs": {
+        "bytes": 9223941,
+        "files": {
+          "decisions.tsv": {
+            "bytes": 9206921,
+            "sha256": "c45e27038c741cf05be34bc0d888721fe1da1d5a2a850b1427c6e23c3c8b75a3"
+          },
+          "remeasure.bed": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "report.html": {
+            "bytes": 14011,
+            "sha256": "afbe02fbaba0fdc3ec5690850b047f7730365b8eb6a331017ddcc5d104eea51d"
+          },
+          "summary.json": {
+            "bytes": 3009,
+            "sha256": "a2cc1eadfc30a554b9a38f9979a6694a170f463bb11724ebed4ae9b047de3ed5"
+          }
+        }
+      },
+      "remeasure_loci": 0,
+      "retained": {
+        "bytes": 73776,
+        "files": {
+          "evidence.jsonl.gz": {
+            "bytes": 72123,
+            "sha256": "9bf4aaf91620bc8dbf5363d1547350be43281381c810c4705c91ebe659eac6b7"
+          },
+          "manifest.json": {
+            "bytes": 1653,
+            "sha256": "30e4ffdc45b270c039540cdb9b5cc510cbaef14455ab104992d8032d3131cb9d"
+          }
+        }
+      }
+    },
+    "2": {
+      "detailed_loci": 15,
+      "detailed_observations": 513,
+      "focus": {
+        "bytes": 44215,
+        "files": {
+          "decisions.tsv": {
+            "bytes": 25428,
+            "sha256": "90f4e8280f2df1ebbd377d17e6b53207483386c43b62bb818bc52127e4a59aa0"
+          },
+          "remeasure.bed": {
+            "bytes": 1368,
+            "sha256": "be8e844aa5d292e8c0083095c1f18bc6d8463569f53e395e34095cf20e92a22d"
+          },
+          "report.html": {
+            "bytes": 14406,
+            "sha256": "c7d754830170c52a59b9b91ec5e8524a59494077602863c6e648dac5121afe88"
+          },
+          "summary.json": {
+            "bytes": 3013,
+            "sha256": "bc5c917ea5435c5a325a875c03ec83bfd1fd1e15f69bd7973162ecc90c99a844"
+          }
+        },
+        "omitted_all_fail_alts": 29918
+      },
+      "loci": 10000,
+      "policies": {
+        "exclusion": {
+          "exact": 30000,
+          "fail": 30000,
+          "gained": 0,
+          "lost": 15,
+          "oracle_gained": 0,
+          "oracle_lost": 15,
+          "oracle_pass": 0,
+          "pass": 0,
+          "quality_only_gained": 0,
+          "quality_only_lost": 15,
+          "stable_fail": 29985,
+          "stable_pass": 0,
+          "unresolved": 0
+        },
+        "original": {
+          "exact": 30000,
+          "fail": 29985,
+          "gained": 0,
+          "lost": 0,
+          "oracle_gained": 0,
+          "oracle_lost": 0,
+          "oracle_pass": 15,
+          "pass": 15,
+          "quality_only_gained": 0,
+          "quality_only_lost": 0,
+          "stable_fail": 29985,
+          "stable_pass": 15,
+          "unresolved": 0
+        },
+        "singleton": {
+          "exact": 7281,
+          "fail": 29918,
+          "gained": 10,
+          "lost": 0,
+          "oracle_gained": 28,
+          "oracle_lost": 0,
+          "oracle_pass": 43,
+          "pass": 25,
+          "quality_only_gained": 0,
+          "quality_only_lost": 39,
+          "stable_fail": 29918,
+          "stable_pass": 15,
+          "unresolved": 57
+        },
+        "strands": {
+          "exact": 7281,
+          "fail": 29986,
+          "gained": 0,
+          "lost": 1,
+          "oracle_gained": 0,
+          "oracle_lost": 1,
+          "oracle_pass": 14,
+          "pass": 14,
+          "quality_only_gained": 0,
+          "quality_only_lost": 0,
+          "stable_fail": 29985,
+          "stable_pass": 14,
+          "unresolved": 0
+        },
+        "stricter": {
+          "exact": 7281,
+          "fail": 29985,
+          "gained": 0,
+          "lost": 0,
+          "oracle_gained": 0,
+          "oracle_lost": 0,
+          "oracle_pass": 15,
+          "pass": 15,
+          "quality_only_gained": 0,
+          "quality_only_lost": 0,
+          "stable_fail": 29985,
+          "stable_pass": 15,
+          "unresolved": 0
+        }
+      },
+      "query_outputs": {
+        "bytes": 9225973,
+        "files": {
+          "decisions.tsv": {
+            "bytes": 9207296,
+            "sha256": "01b9bff5e86bf57e4031f354f21770c1c9de7c95d22735296539f2b7a4d0d566"
+          },
+          "remeasure.bed": {
+            "bytes": 1368,
+            "sha256": "be8e844aa5d292e8c0083095c1f18bc6d8463569f53e395e34095cf20e92a22d"
+          },
+          "report.html": {
+            "bytes": 14299,
+            "sha256": "9ceab5322ee3d646a4ecbd254ac04c301cb1b657b0c68b6725e9f816ff025f9b"
+          },
+          "summary.json": {
+            "bytes": 3010,
+            "sha256": "2440ea977083dac83cf6c593ea0b4e187bd10d514b8a37279d623c7ede09bd14"
+          }
+        }
+      },
+      "remeasure_loci": 57,
+      "retained": {
+        "bytes": 72565,
+        "files": {
+          "evidence.jsonl.gz": {
+            "bytes": 70913,
+            "sha256": "0cde61f4c6250366c2428b1bb4e8cf9f88d442e3dc6a97ae4011435853436b58"
+          },
+          "manifest.json": {
+            "bytes": 1652,
+            "sha256": "0c4b78ec814363736ddeafcf332be264c6f84c2bb34d7b4f4ad00ce212a0bd36"
+          }
+        }
+      }
+    },
+    "none": {
+      "detailed_loci": 0,
+      "detailed_observations": 0,
+      "focus": {
+        "bytes": 44139,
+        "files": {
+          "decisions.tsv": {
+            "bytes": 25361,
+            "sha256": "bb679996953346cf8363cc9142a27ab36b3206997a738198255cde16dac88c57"
+          },
+          "remeasure.bed": {
+            "bytes": 1392,
+            "sha256": "a2b0841ec69fa4cb1927f96a738354416bbf7570ad3f990f311ad5f73c0dd226"
+          },
+          "report.html": {
+            "bytes": 14371,
+            "sha256": "d5ff245ff4aa6109f7ef250d21e84cd41ab2e12433de60daf42989880a463d43"
+          },
+          "summary.json": {
+            "bytes": 3015,
+            "sha256": "586a23356637afa5eb4bb3ce3836cc54380971eaac165780f62896d343b46851"
+          }
+        },
+        "omitted_all_fail_alts": 29918
+      },
+      "loci": 10000,
+      "policies": {
+        "exclusion": {
+          "exact": 30000,
+          "fail": 30000,
+          "gained": 0,
+          "lost": 15,
+          "oracle_gained": 0,
+          "oracle_lost": 15,
+          "oracle_pass": 0,
+          "pass": 0,
+          "quality_only_gained": 0,
+          "quality_only_lost": 15,
+          "stable_fail": 29985,
+          "stable_pass": 0,
+          "unresolved": 0
+        },
+        "original": {
+          "exact": 30000,
+          "fail": 29985,
+          "gained": 0,
+          "lost": 0,
+          "oracle_gained": 0,
+          "oracle_lost": 0,
+          "oracle_pass": 15,
+          "pass": 15,
+          "quality_only_gained": 0,
+          "quality_only_lost": 0,
+          "stable_fail": 29985,
+          "stable_pass": 15,
+          "unresolved": 0
+        },
+        "singleton": {
+          "exact": 7248,
+          "fail": 29918,
+          "gained": 10,
+          "lost": 0,
+          "oracle_gained": 28,
+          "oracle_lost": 0,
+          "oracle_pass": 43,
+          "pass": 25,
+          "quality_only_gained": 0,
+          "quality_only_lost": 39,
+          "stable_fail": 29918,
+          "stable_pass": 15,
+          "unresolved": 57
+        },
+        "strands": {
+          "exact": 7248,
+          "fail": 29986,
+          "gained": 0,
+          "lost": 1,
+          "oracle_gained": 0,
+          "oracle_lost": 1,
+          "oracle_pass": 14,
+          "pass": 14,
+          "quality_only_gained": 0,
+          "quality_only_lost": 0,
+          "stable_fail": 29985,
+          "stable_pass": 14,
+          "unresolved": 0
+        },
+        "stricter": {
+          "exact": 7248,
+          "fail": 29985,
+          "gained": 0,
+          "lost": 0,
+          "oracle_gained": 0,
+          "oracle_lost": 0,
+          "oracle_pass": 15,
+          "pass": 14,
+          "quality_only_gained": 0,
+          "quality_only_lost": 0,
+          "stable_fail": 29985,
+          "stable_pass": 14,
+          "unresolved": 1
+        }
+      },
+      "query_outputs": {
+        "bytes": 9225897,
+        "files": {
+          "decisions.tsv": {
+            "bytes": 9207229,
+            "sha256": "f9ca21404dc6d038f9141fc8d50d3f6f3641a86f1b790c02a1c94bacfa0377c3"
+          },
+          "remeasure.bed": {
+            "bytes": 1392,
+            "sha256": "a2b0841ec69fa4cb1927f96a738354416bbf7570ad3f990f311ad5f73c0dd226"
+          },
+          "report.html": {
+            "bytes": 14264,
+            "sha256": "3e3e12fd6b3bb6ec4b7c6432826aa8070e8af09246ed89dd90ce65ba98225f3f"
+          },
+          "summary.json": {
+            "bytes": 3012,
+            "sha256": "6d6575896f75b6af416512667374eeb1ea781ee4416d607d9a56e41430cf8134"
+          }
+        }
+      },
+      "remeasure_loci": 58,
+      "retained": {
+        "bytes": 72076,
+        "files": {
+          "evidence.jsonl.gz": {
+            "bytes": 70424,
+            "sha256": "521292dc733077c6dbb06e26248c781c5155c9f2398cf981a9fd8867b2af190c"
+          },
+          "manifest.json": {
+            "bytes": 1652,
+            "sha256": "c66e43751b666ece664367ebcb8fff50872595ff25436d2df3c4649e6af37269"
+          }
+        }
+      }
+    },
+    "targeted": {
+      "detailed_loci": 58,
+      "detailed_observations": 2058,
+      "focus": {
+        "bytes": 30276,
+        "files": {
+          "decisions.tsv": {
+            "bytes": 13125,
+            "sha256": "834740372ec90af294711dc4823886ba60435c410db2b5323cb98dea66d5231f"
+          },
+          "remeasure.bed": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "report.html": {
+            "bytes": 14137,
+            "sha256": "8140dc36864be1d5df16311677f0e0e5bc88e99c158afa6a9914b3adb56ce66c"
+          },
+          "summary.json": {
+            "bytes": 3014,
+            "sha256": "5f74a337716080ddf4eceedd408d5f258829e15aa2a867f00f6f6bfa4ab844b2"
+          }
+        },
+        "omitted_all_fail_alts": 29957
+      },
+      "loci": 10000,
+      "policies": {
+        "exclusion": {
+          "exact": 30000,
+          "fail": 30000,
+          "gained": 0,
+          "lost": 15,
+          "oracle_gained": 0,
+          "oracle_lost": 15,
+          "oracle_pass": 0,
+          "pass": 0,
+          "quality_only_gained": 0,
+          "quality_only_lost": 15,
+          "stable_fail": 29985,
+          "stable_pass": 0,
+          "unresolved": 0
+        },
+        "original": {
+          "exact": 30000,
+          "fail": 29985,
+          "gained": 0,
+          "lost": 0,
+          "oracle_gained": 0,
+          "oracle_lost": 0,
+          "oracle_pass": 15,
+          "pass": 15,
+          "quality_only_gained": 0,
+          "quality_only_lost": 0,
+          "stable_fail": 29985,
+          "stable_pass": 15,
+          "unresolved": 0
+        },
+        "singleton": {
+          "exact": 7422,
+          "fail": 29957,
+          "gained": 28,
+          "lost": 0,
+          "oracle_gained": 28,
+          "oracle_lost": 0,
+          "oracle_pass": 43,
+          "pass": 43,
+          "quality_only_gained": 0,
+          "quality_only_lost": 39,
+          "stable_fail": 29957,
+          "stable_pass": 15,
+          "unresolved": 0
+        },
+        "strands": {
+          "exact": 7422,
+          "fail": 29986,
+          "gained": 0,
+          "lost": 1,
+          "oracle_gained": 0,
+          "oracle_lost": 1,
+          "oracle_pass": 14,
+          "pass": 14,
+          "quality_only_gained": 0,
+          "quality_only_lost": 0,
+          "stable_fail": 29985,
+          "stable_pass": 14,
+          "unresolved": 0
+        },
+        "stricter": {
+          "exact": 7422,
+          "fail": 29985,
+          "gained": 0,
+          "lost": 0,
+          "oracle_gained": 0,
+          "oracle_lost": 0,
+          "oracle_pass": 15,
+          "pass": 15,
+          "quality_only_gained": 0,
+          "quality_only_lost": 0,
+          "stable_fail": 29985,
+          "stable_pass": 15,
+          "unresolved": 0
+        }
+      },
+      "query_outputs": {
+        "bytes": 9223890,
+        "files": {
+          "decisions.tsv": {
+            "bytes": 9206849,
+            "sha256": "0a43414b99c74e25d3ab63e67a5af6315a2a1a57c5fd398c3848fc4a46b6753d"
+          },
+          "remeasure.bed": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "report.html": {
+            "bytes": 14030,
+            "sha256": "f2df62849d1d53f3f4099e3f7522d6d5dc13c24d865e4f4045ccd4fe7198f6fa"
+          },
+          "summary.json": {
+            "bytes": 3011,
+            "sha256": "cad23d95ecdf59ff9354946799e4715a3895b62c9de6b79be399723ae4302e1c"
+          }
+        }
+      },
+      "remeasure_loci": 0,
+      "retained": {
+        "bytes": 73589,
+        "files": {
+          "evidence.jsonl.gz": {
+            "bytes": 71684,
+            "sha256": "351381c352725dff39ce79e89eb13934d5679419589654b76df7cba471e3ee22"
+          },
+          "manifest.json": {
+            "bytes": 1905,
+            "sha256": "bd54ada584930905106c1c140fc94f487bd619e51c2cbd65f9ee62757ecf68ff"
+          }
+        }
+      }
+    }
+  },
+  "code_sha256": {
+    "benchmarks/evidence/pysam_evidence.py": "c90bf36db2ec7e91d0cb68deb2a84337e98b3a5548ea4ebd89dae0d586a62df0",
+    "research/filter-sensitivity/bounds.py": "116374169ad45e2c80b3a9f690522bb7083e93c52cf05df38e3637ac1e4fd17f",
+    "research/filter-sensitivity/observations.py": "3db0dd16314ccd5465f4c10052424740212b9370f383633e44d094b7c3a2b002",
+    "research/filter-sensitivity/provenance.py": "378aff6d9e50d72f002e368644ad85b0e82d5e49d65e12118eb2ee4bac414d87",
+    "research/filter-sensitivity/remeasure.py": "b1f6dbc57dd280fc4af5c564449cba18462cac1a20943146e2d912fd4469635d",
+    "research/filter-sensitivity/validate_hg002.py": "a670f88bdfc348567acbb4257be8e05865b1c94185b9402bbd6e93f7539e4b50",
+    "research/second-look/PROTOCOL.md": "c23850b985e926958262d384a61fe699ba2e83495375bdd6306cc5a031d7198d",
+    "research/second-look/archive.py": "94a7d1051c279cef2cf2df75a312a5f377e20eab8851b5e6016c0bc2ad9f41d2",
+    "research/second-look/capture.py": "92bc68c98d5116f190215d957f86e770b86329c310d0fac413eceeb1f38cc592",
+    "research/second-look/policies.tsv": "0647c4abce9f637e3dc5e044c2a016d5142dcf02a11b21e572c3a2ccccbdf149",
+    "research/second-look/report.py": "9a53c7c2417f93ecfc1e9a636b92b31e1a481a7f5f4cda61c680da904cac7ea5",
+    "research/second-look/review.py": "25c98781403c6ab26bb53de8599d629c5b1afba9844ca21c53d1315c6049bd7b",
+    "research/second-look/screening.py": "71e9c62015c8ec5593fb0e877005c2b2462a345a7fff76b2cf7dd813024a9175",
+    "research/second-look/validate_panel.py": "cc938f91be436a8eeb855635bcce5651c285a0b17587209126c882ea5d4f8607"
+  },
+  "environment": {
+    "blake3": "1.0.8",
+    "platform": "macOS-26.2-arm64-arm-64bit",
+    "pysam": "0.23.3",
+    "python": "3.12.13"
+  },
+  "exploratory_arms": [
+    "1",
+    "targeted"
+  ],
+  "incorrect_exact_counts": 0,
+  "input_sha256": {
+    "matrix/artifacts/window-bam-regions-workers8-cache-r1-cold.tsv": "a871c2ace85406ada80924d47a65b2b00eb5d51cc08b47e2dacf02bbc9e651a9",
+    "matrix/artifacts/window-bam-regions-workers8-cache-r1-cold.tsv.manifest.json": "cdc60a2804e4f2bc7987bde65476d8bb5f9de623254039dcd59aba051dc1c89b",
+    "matrix/artifacts/window-bam-regions-workers8-cache-r1-persisted.tsv": "a871c2ace85406ada80924d47a65b2b00eb5d51cc08b47e2dacf02bbc9e651a9",
+    "matrix/artifacts/window-bam-regions-workers8-cache-r1-persisted.tsv.manifest.json": "51109aaec538646f77bd086e8cc3a835517431a32fc4ee0c64505d5e5ed5552d",
+    "matrix/cache/window-bam-regions-workers8-cache-r1/c2c2b55f8dfde512fd6e25c69251774286208c83694111b218712bd5c2ed0142/dataset.descriptor.json": "e79725f5c8502606574a7f1294fc28ef0e97cbeff3ca327d126243b7abc75eef",
+    "prepared/panel.bed": "eefeb0bef289c6508ca554afd3c9cd573eb83f681a9228eac9dd0860cd73d389",
+    "prepared/window.bam": "ad296f4b51b7139ffe9997b223480da2aad0fe06aef6ed8837dc012a9d297df3",
+    "prepared/window.bam.bai": "4d3e4fbb4af01fd6186e9d83725602df5224d4e191dfd6c4dde103c7bd500f18"
+  },
+  "policies": {
+    "exclusion": {
+      "alt": 2,
+      "bq": 93,
+      "depth": 1,
+      "fraction": "1/50",
+      "mapq": 254,
+      "strand": 0
+    },
+    "original": {
+      "alt": 2,
+      "bq": 20,
+      "depth": 1,
+      "fraction": "1/50",
+      "mapq": 20,
+      "strand": 0
+    },
+    "singleton": {
+      "alt": 1,
+      "bq": 30,
+      "depth": 1,
+      "fraction": "0",
+      "mapq": 40,
+      "strand": 0
+    },
+    "strands": {
+      "alt": 3,
+      "bq": 30,
+      "depth": 10,
+      "fraction": "0",
+      "mapq": 40,
+      "strand": 1
+    },
+    "stricter": {
+      "alt": 2,
+      "bq": 30,
+      "depth": 1,
+      "fraction": "1/50",
+      "mapq": 40,
+      "strand": 0
+    }
+  },
+  "predicted": {
+    "for_policies": {
+      "detailed_loci": 58,
+      "detailed_observations": 2058
+    },
+    "loci": 10000,
+    "options": [
+      {
+        "detailed_loci": 10000,
+        "detailed_observations": 344350,
+        "retain_alt": 0,
+        "unresolved_by_policy": {
+          "exclusion": 0,
+          "original": 0,
+          "singleton": 0,
+          "strands": 0,
+          "stricter": 0
+        },
+        "unresolved_loci": 0
+      },
+      {
+        "detailed_loci": 82,
+        "detailed_observations": 2870,
+        "retain_alt": 1,
+        "unresolved_by_policy": {
+          "exclusion": 0,
+          "original": 0,
+          "singleton": 0,
+          "strands": 0,
+          "stricter": 0
+        },
+        "unresolved_loci": 0
+      },
+      {
+        "detailed_loci": 15,
+        "detailed_observations": 513,
+        "retain_alt": 2,
+        "unresolved_by_policy": {
+          "exclusion": 0,
+          "original": 0,
+          "singleton": 57,
+          "strands": 0,
+          "stricter": 0
+        },
+        "unresolved_loci": 57
+      },
+      {
+        "detailed_loci": 14,
+        "detailed_observations": 482,
+        "retain_alt": 3,
+        "unresolved_by_policy": {
+          "exclusion": 0,
+          "original": 0,
+          "singleton": 57,
+          "strands": 0,
+          "stricter": 1
+        },
+        "unresolved_loci": 58
+      },
+      {
+        "detailed_loci": 14,
+        "detailed_observations": 482,
+        "retain_alt": 5,
+        "unresolved_by_policy": {
+          "exclusion": 0,
+          "original": 0,
+          "singleton": 57,
+          "strands": 0,
+          "stricter": 1
+        },
+        "unresolved_loci": 58
+      },
+      {
+        "detailed_loci": 14,
+        "detailed_observations": 482,
+        "retain_alt": 10,
+        "unresolved_by_policy": {
+          "exclusion": 0,
+          "original": 0,
+          "singleton": 57,
+          "strands": 0,
+          "stricter": 1
+        },
+        "unresolved_loci": 58
+      },
+      {
+        "detailed_loci": 0,
+        "detailed_observations": 0,
+        "retain_alt": null,
+        "unresolved_by_policy": {
+          "exclusion": 0,
+          "original": 0,
+          "singleton": 57,
+          "strands": 0,
+          "stricter": 1
+        },
+        "unresolved_loci": 58
+      }
+    ],
+    "policies_sha256": "0647c4abce9f637e3dc5e044c2a016d5142dcf02a11b21e572c3a2ccccbdf149",
+    "recommended": {
+      "detailed_loci": 82,
+      "detailed_observations": 2870,
+      "retain_alt": 1,
+      "unresolved_by_policy": {
+        "exclusion": 0,
+        "original": 0,
+        "singleton": 0,
+        "strands": 0,
+        "stricter": 0
+      },
+      "unresolved_loci": 0
+    },
+    "source": {
+      "claim_blake3": "bf2c35c42694d4bdc98c219f2a47ce5e641709412d9e9347d05f812ce3e333e3",
+      "producer_version": "0.5.0",
+      "receipt_blake3": "79ad306361c1c1767298b166790adc2195eb9991a81efc9089073d5430294242",
+      "sample_mode": "named",
+      "subcommand": "analyze evidence",
+      "tsv_blake3": "4c1b8cbbee85d7255e69d51b7d69dceea69e0b68a50d8f62e955f89880107efb"
+    }
+  },
+  "protocol_arms": [
+    "0",
+    "2",
+    "none"
+  ],
+  "supported_unresolved": 0,
+  "targets": 20,
+  "wrong_definite": 0
+}

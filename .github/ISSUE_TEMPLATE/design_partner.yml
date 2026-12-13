@@ -13,7 +13,7 @@ body:
       label: Testing perspective
       options:
         - Analyzer builder
-        - Workflow or HPC team
+        - Sequencing core evaluating repeat requests\n        - Workflow or HPC team
         - Constrained or offline user
     validations:
       required: true

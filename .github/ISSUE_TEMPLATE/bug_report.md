@@ -7,7 +7,7 @@ labels: bug
 
 **What happened vs. what you expected**
 
-**Exact command**
+**Source revision and exact command with synthetic inputs and anonymous paths**
 
 ```sh
 rosalind ...
@@ -15,7 +15,9 @@ rosalind ...
 
 **Inputs** (sizes + how to obtain them; a tiny fixture that reproduces it is ideal)
 
-**Receipt** — share the claim hash and a sanitized diagnostic if available. Receipts can
+**Second Look** — include the Python version and whether `python3 scripts/second_look.py demo --out new-review` works in a fresh folder.
+
+**Receipt** — describe a sanitized diagnostic if available. Receipts can
 contain private paths, sample identifiers and parameters. Do not upload private receipts,
 genomic data, patient information or credentials; prefer a minimal public/synthetic fixture.
 

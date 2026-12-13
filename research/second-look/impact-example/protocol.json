@@ -1,0 +1,25 @@
+{
+  "format": "rosalind.impact.v1",
+  "cohort": "synthetic",
+  "review_budget": 2,
+  "specimens": {
+    "demo_1": "a2fa2b905caedca7adb81522f883c859e5e7c21f8f939ff3bd69fe2848ad2618",
+    "demo_2": "1f07529fec357bc2de6f8193af798a8717d088bb7a42a84659991aa721db87d1"
+  },
+  "methods": {
+    "second_look": {
+      "name": "toy_second_look",
+      "sha256": "88488d07cbd432a14916e702daaab89765fd501ca064c14e97652952e90587ff"
+    },
+    "caller": {
+      "name": "toy_caller",
+      "sha256": "254d9ba3c9c8a60677e8fbe8c920ebe2b35335cbc77332dc2d2d662b2a2667bc"
+    },
+    "counts": {
+      "name": "toy_counts",
+      "sha256": "8f8d12d8314e4a8a66a1d4cdba8b787bf9796b1b5faccae6c5a3cf5d6066b132"
+    }
+  },
+  "policy": "higher_quality",
+  "policies_sha256": "217bb622ac91dc7ba7c8fffa238295737345312dfe706dc15c28bf6677c8aafb"
+}

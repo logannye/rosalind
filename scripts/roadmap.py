@@ -35,9 +35,13 @@ def validate(data):
     if len(numbers) != len(set(numbers)) or len(urls) != len(set(urls)):
         raise ValueError("duplicate roadmap issue mapping")
     by_id = {task["id"]: task for task in tasks}
-    for task in tasks:
-        if not re.fullmatch(r"[GDRUCF][0-9]{2}", task["id"]):
-            raise ValueError("invalid task ID")
+    for line, task in enumerate(tasks):
+        if (not re.fullmatch(r"[GDRUSCF][0-9]{2}", task["id"])
+                or task["id"][0] not in data["milestones"]):
+            raise ValueError(f"ROADMAP001 docs/roadmap.json tasks[{line}].id {task['id']!r} "
+                             "would be omitted from the rendered backlog. Use a declared "
+                             "milestone letter and two digits, then run "
+                             "python3 scripts/roadmap.py --render --check")
         if task["status"] not in ("planned", "in-progress", "implemented", "blocked", "complete"):
             raise ValueError("invalid task status")
         if not task["title"] or not task["acceptance"] or not task["owner"]:
@@ -73,7 +77,13 @@ def render(data):
              "Keep 0.5 release closure separate from cohort APIs on an isolated next-minor development line; "
              "development need not wait for stable publication or participant recruitment.", "",
              "[Start here](index.md) · [Capability and release status](implementation-status.md) · "
-             "[Adoption evidence](adoption-validation.md)", "",
+             "[Adoption evidence](adoption-validation.md) · [Scientific strategy](scientific-strategy.md)", "",
+             "## Research priorities", "",
+             "Start with [Second Look](../research/second-look/README.md) on a separate research track. "
+             "The S milestones test whether a bounded archive can answer changed questions offline. "
+             "They add no prerequisites to the 0.5 release or the existing cohort milestones. "
+             "Prioritize correct completed reviews, then elapsed time and retained bytes. "
+             "Keep the simpler alternative on a tie.", "",
              "## How to use this backlog", "",
              "Task status describes delivery, not biological validation. **Implemented** means code/documentation "
              "exists but remaining acceptance or publication gates have not passed. **Complete** requires linked "
@@ -149,7 +159,7 @@ def sync(data):
     existing = {}
     by_number = {issue["number"]: issue for issue in issues}
     for issue in issues:
-        match = re.match(r"\[([GDRUCF][0-9]{2})\]", issue["title"])
+        match = re.match(r"\[([GDRUSCF][0-9]{2})\]", issue["title"])
         if match:
             if match[1] in existing:
                 raise ValueError(f"duplicate existing task {match[1]}")
@@ -165,7 +175,7 @@ def sync(data):
         if number:
             if number not in by_number:
                 raise ValueError(f"issue #{number} missing from inventory; refusing unverified mapping")
-            marker = re.match(r"\[([GDRUCF][0-9]{2})\]", by_number[number]["title"])
+            marker = re.match(r"\[([GDRUSCF][0-9]{2})\]", by_number[number]["title"])
             if marker and marker[1] != key:
                 raise ValueError(f"issue #{number} belongs to {marker[1]}, not {key}")
             if not marker and reuse.get(key) != number:
@@ -199,7 +209,7 @@ def sync(data):
         if task["evidence"]:
             body += "\n## Evidence\n\n" + "\n".join(f"- {item}" for item in task["evidence"]) + "\n"
         labels = ["roadmap", {"G": "documentation", "D": "onboarding", "R": "release",
-                               "U": "onboarding", "C": "cohort", "F": "deferred"}[key[0]]]
+                               "U": "onboarding", "S": "correctness", "C": "cohort", "F": "deferred"}[key[0]]]
         if key == "R01":
             labels.append("correctness")
         payload = {"title": f"[{key}] {task['title']}", "body": body,

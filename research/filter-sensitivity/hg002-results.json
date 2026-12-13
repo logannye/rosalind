@@ -1,0 +1,103 @@
+{
+  "alleles_per_screen": 30000,
+  "blake3": "1.0.8",
+  "code_sha256": {
+    "PROTOCOL.md": "0e5aabf93c4799293f82f342cf6390422f526a41e1ff36edb672e77a5ddb76f7",
+    "bounds.py": "116374169ad45e2c80b3a9f690522bb7083e93c52cf05df38e3637ac1e4fd17f",
+    "observations.py": "3db0dd16314ccd5465f4c10052424740212b9370f383633e44d094b7c3a2b002",
+    "provenance.py": "378aff6d9e50d72f002e368644ad85b0e82d5e49d65e12118eb2ee4bac414d87",
+    "pysam_evidence.py": "c90bf36db2ec7e91d0cb68deb2a84337e98b3a5548ea4ebd89dae0d586a62df0",
+    "remeasure.py": "b1f6dbc57dd280fc4af5c564449cba18462cac1a20943146e2d912fd4469635d",
+    "sensitivity.py": "4d18ab4c1d86ee80997ecbdaaaaad573b9fa07e4c9a44e3a6ecfd7917756a338",
+    "validate_hg002.py": "a670f88bdfc348567acbb4257be8e05865b1c94185b9402bbd6e93f7539e4b50"
+  },
+  "inputs_sha256": {
+    "matrix/artifacts/window-bam-regions-workers8-cache-r1-cold.tsv": "a871c2ace85406ada80924d47a65b2b00eb5d51cc08b47e2dacf02bbc9e651a9",
+    "matrix/artifacts/window-bam-regions-workers8-cache-r1-cold.tsv.manifest.json": "cdc60a2804e4f2bc7987bde65476d8bb5f9de623254039dcd59aba051dc1c89b",
+    "matrix/artifacts/window-bam-regions-workers8-cache-r1-persisted.tsv": "a871c2ace85406ada80924d47a65b2b00eb5d51cc08b47e2dacf02bbc9e651a9",
+    "matrix/artifacts/window-bam-regions-workers8-cache-r1-persisted.tsv.manifest.json": "51109aaec538646f77bd086e8cc3a835517431a32fc4ee0c64505d5e5ed5552d",
+    "matrix/cache/window-bam-regions-workers8-cache-r1/c2c2b55f8dfde512fd6e25c69251774286208c83694111b218712bd5c2ed0142/dataset.descriptor.json": "e79725f5c8502606574a7f1294fc28ef0e97cbeff3ca327d126243b7abc75eef",
+    "prepared/panel.bed": "eefeb0bef289c6508ca554afd3c9cd573eb83f681a9228eac9dd0860cd73d389",
+    "prepared/window.bam": "ad296f4b51b7139ffe9997b223480da2aad0fe06aef6ed8837dc012a9d297df3",
+    "prepared/window.bam.bai": "4d3e4fbb4af01fd6186e9d83725602df5224d4e191dfd6c4dde103c7bd500f18"
+  },
+  "interval_misses": 0,
+  "positions": 10000,
+  "primary_loci_saved_vs_counts": 14,
+  "pysam": "0.23.3",
+  "python": "3.12.13",
+  "resolved_mismatches": 0,
+  "screens": {
+    "identity": {
+      "baseline_pass": 15,
+      "changed": 0,
+      "counts_only_possible_pass": 15,
+      "counts_only_unresolved_alleles": 0,
+      "counts_only_unresolved_loci": 0,
+      "definite": 30000,
+      "fail": 29985,
+      "fail_to_pass": 0,
+      "pass": 15,
+      "pass_to_fail": 0,
+      "recount_pass": 15,
+      "screen": {
+        "alt": 2,
+        "bq": 20,
+        "depth": 1,
+        "fraction": "1/50",
+        "mapq": 20,
+        "strand": 0
+      },
+      "unresolved": 0,
+      "unresolved_loci": 0
+    },
+    "primary": {
+      "baseline_pass": 15,
+      "changed": 0,
+      "counts_only_possible_pass": 15,
+      "counts_only_unresolved_alleles": 15,
+      "counts_only_unresolved_loci": 15,
+      "definite": 29999,
+      "fail": 29985,
+      "fail_to_pass": 0,
+      "pass": 14,
+      "pass_to_fail": 0,
+      "recount_pass": 15,
+      "screen": {
+        "alt": 2,
+        "bq": 30,
+        "depth": 1,
+        "fraction": "1/50",
+        "mapq": 40,
+        "strand": 0
+      },
+      "unresolved": 1,
+      "unresolved_loci": 1
+    },
+    "tutorial": {
+      "baseline_pass": 14,
+      "changed": 0,
+      "counts_only_possible_pass": 14,
+      "counts_only_unresolved_alleles": 14,
+      "counts_only_unresolved_loci": 14,
+      "definite": 30000,
+      "fail": 29986,
+      "fail_to_pass": 0,
+      "pass": 14,
+      "pass_to_fail": 0,
+      "recount_pass": 14,
+      "screen": {
+        "alt": 3,
+        "bq": 30,
+        "depth": 10,
+        "fraction": "0",
+        "mapq": 40,
+        "strand": 1
+      },
+      "unresolved": 0,
+      "unresolved_loci": 0
+    }
+  },
+  "targets": 20,
+  "wrong_definite": 0
+}

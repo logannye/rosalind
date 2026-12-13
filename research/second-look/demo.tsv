@@ -1,0 +1,4 @@
+name	bq	mapq	min_depth	min_alt	min_strand	min_fraction
+original	20	20	1	2	0	1/2
+higher_quality	30	40	1	2	0	1/2
+one_read	30	40	1	1	0	0

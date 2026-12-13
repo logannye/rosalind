@@ -19,6 +19,25 @@ and green CI are not registry publication or independent adoption. Follow the
 
 ## Capability inventory
 
+**Research addendum, 2026-12-12.** [Second Look](../research/second-look/README.md)
+is a source-only Python experiment for planning detail, capturing an archive
+and comparing multiple screening rules offline. The [development comparison](../research/second-look/RESULTS.md)
+covers one previously examined public sample. The [new capture schedules](../research/second-look/SCHEDULES.md)
+and [ordered review, cohort and replay audit](../research/second-look/REVISIT.md)
+are additional research commands. The Python roster is separate from the planned
+native cohort API. [Workload scoring](../research/second-look/IMPACT.md) and
+[astronomy](../research/second-look/ASTRONOMY.md) use synthetic controls.
+The [repeat comparison](../research/second-look/REPEAT_CHECK.md) measures
+three local requests on that same public window. The [field study kit](../research/second-look/FIELD_TRIAL.md)
+is ready to rehearse with synthetic records. No independent site has been
+counted. There is no stable interface,
+native resource guarantee, whole-workflow benchmark or independent adoption claim.
+
+The [filter sensitivity command](../research/filter-sensitivity/README.md)
+is a separate Python consumer in the source tree. The [HG002 check](../research/filter-sensitivity/AUDIT.md)
+tested technical screen decisions on a single panel. This leaves the release
+inventory below, native API, clinical status and adoption status unchanged.
+
 “Source” means implemented in development, not necessarily published. **No
 independent adoption is established for the current evidence platform.**
 

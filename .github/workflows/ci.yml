@@ -127,6 +127,27 @@ jobs:
         env:
           ROSALIND_BENCH_BINARY: target/release/rosalind
         run: python3 -m unittest discover -s benchmarks/evidence -p 'test_*.py'
+      - name: Check stricter quality screens and selective BAM recount
+        env:
+          ROSALIND_SENSITIVITY_BINARY: target/release/rosalind
+        run: |
+          python3 -m pip install --only-binary=:all: blake3==1.0.8 ruff==0.15.6
+          ruff check research/filter-sensitivity
+          ruff format --check --line-length 100 research/filter-sensitivity
+          python3 -m unittest discover -s research/filter-sensitivity -p 'test_*.py' -v
+
+      - name: Check Second Look schedules, extensions, cohorts, impact, astronomy and replay audits
+        env:
+          ROSALIND_SENSITIVITY_BINARY: target/release/rosalind
+        run: |
+          paths=(research/second-look scripts/second_look.py scripts/test_second_look.py examples/second-look-builder web/learn)
+          ruff check "${paths[@]}" scripts/roadmap.py scripts/test_roadmap.py
+          ruff format --check --line-length 100 "${paths[@]}"
+          python3 -m unittest discover -s examples/second-look-builder -v
+          python3 -m unittest discover -s web/learn -v
+          python3 -m unittest discover -s research/second-look -p 'test_*.py' -v
+          python3 scripts/roadmap.py --check
+          python3 -m unittest discover -s scripts -p 'test_roadmap.py' -v
 
   cli-e2e:
     runs-on: ubuntu-latest

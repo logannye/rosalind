@@ -25,6 +25,19 @@ class RoadmapTest(unittest.TestCase):
                 self.assertNotIn('R06', dependencies, key)
                 self.assertFalse(any(dep.startswith('U') for dep in dependencies), key)
 
+    def test_scientific_track_is_rendered_and_separate_from_release(self):
+        tasks = {task['id']: task for task in self.data['tasks']}
+        rendered = roadmap.render(self.data)
+        for key in (f'S{i:02}' for i in range(1, 11)):
+            self.assertIn(key, tasks)
+            self.assertIn(tasks[key]['title'], rendered)
+        for key, task in tasks.items():
+            if key.startswith(('R', 'C')):
+                self.assertFalse(any(dep.startswith('S') for dep in task['depends_on']), key)
+        del self.data['milestones']['S']
+        with self.assertRaisesRegex(ValueError, r"ROADMAP001 .*tasks\[\d+\].*S01.*--check"):
+            roadmap.validate(self.data)
+
     def test_duplicate_mapping_is_rejected(self):
         self.data['tasks'][1]['issue_number'] = self.data['tasks'][0]['issue_number']
         self.data['tasks'][1]['issue_url'] = self.data['tasks'][0]['issue_url']

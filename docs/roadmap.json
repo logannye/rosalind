@@ -1,13 +1,14 @@
 {
   "version": 1,
   "repository": "logannye/rosalind",
-  "updated": "2026-09-18",
-  "objective": "Make Rosalind understandable, installable and useful for recurring candidate-SNV research, then build local cohort reanalysis on verified saved evidence.",
+  "updated": "2026-12-12",
+  "objective": "Help a researcher revisit a sequencing study on the computer they have. Preserve the evidence required for the next question, explain what changed and identify any measurements still needed.",
   "milestones": {
     "G": "G \u2014 Coherent GitHub presence",
     "D": "D \u2014 Executable documentation",
     "R": "R \u2014 Current evidence-engine release",
     "U": "U \u2014 Independent user value",
+    "S": "S \u2014 Reanalysis under resource constraints",
     "C": "C \u2014 Local cohort candidate reanalysis",
     "F": "F \u2014 Expand demonstrated value"
   },
@@ -420,6 +421,152 @@
       "evidence": [],
       "issue_number": 128,
       "issue_url": "https://github.com/logannye/rosalind/issues/128"
+    },
+    {
+      "id": "S01",
+      "title": "Bound changed quality screens using saved evidence",
+      "depends_on": [
+        "D03"
+      ],
+      "acceptance": "For the fixed read profile, independent recounts agree with every definitive decision. Include lost and gained screens, missing detail, failed identity and changed denominator controls. Check the combined source in CI.",
+      "owner": "scientific software",
+      "status": "implemented",
+      "evidence": [
+        "[Method and HG002 development check](../research/filter-sensitivity/AUDIT.md)"
+      ]
+    },
+    {
+      "id": "S02",
+      "title": "Plan and capture evidence for later questions",
+      "depends_on": [
+        "S01"
+      ],
+      "acceptance": "Project detail and unresolved counts before opening alignments. Verify the source and retain either joint counts at a support threshold or only at positions needed by the declared policies. Reject corrupt archives. Check the native bridge on hosted CI.",
+      "owner": "engine",
+      "status": "implemented",
+      "evidence": [
+        "[Second Look capture](../research/second-look/README.md)",
+        "[Development protocol](../research/second-look/PROTOCOL.md)"
+      ]
+    },
+    {
+      "id": "S03",
+      "title": "Deliver a portable review with a complete denominator",
+      "depends_on": [
+        "S02"
+      ],
+      "acceptance": "With raw inputs hidden, compare policies and export pass, fail, uncertainty, transitions and exact measurements where known. Match a fresh reference at every position. Check focused output against the complete table and replay from a clean checkout.",
+      "owner": "researcher experience",
+      "status": "implemented",
+      "evidence": [
+        "[Offline workflow](../research/second-look/README.md)",
+        "[Five storage choices](../research/second-look/RESULTS.md)"
+      ]
+    },
+    {
+      "id": "S04",
+      "title": "Test whether complete reviews avoid a return to the archive",
+      "depends_on": [
+        "S03",
+        "U02"
+      ],
+      "acceptance": "Predeclare consecutive review requests and hold back whole specimens. Compare against each team's incumbent, exact reruns, fixed answers, checked Parquet and full joint counts. Report offline completion, correctness, elapsed time, active minutes, storage and failures. Keep the cheaper incumbent on a tie.",
+      "owner": "research lead and two independent teams",
+      "status": "in-progress",
+      "evidence": [
+        "[Local comparison](../research/second-look/REPEAT_CHECK.md)",
+        "[Field protocol and scoring tool, independent sites pending](../research/second-look/FIELD_TRIAL.md)"
+      ]
+    },
+    {
+      "id": "S05",
+      "title": "Make the resource planner choose between equivalent schedules",
+      "depends_on": [
+        "S03",
+        "R01"
+      ],
+      "acceptance": "Implement tile-local capture and a bounded replay alternative. Match decisions and exact counts under each admitted budget. Measure peak process-tree memory, temporary storage, validation, input bytes and end-to-end time. Publish refusal cases and use only demonstrated regions of advantage.",
+      "owner": "engine",
+      "status": "implemented",
+      "evidence": [
+        "[Capture comparison and refusals](../research/second-look/SCHEDULES.md)",
+        "[18 local timings and resource observations](../research/second-look/hg002-schedules.json)"
+      ]
+    },
+    {
+      "id": "S06",
+      "title": "Let an analyst request new sites and complete only the gaps",
+      "depends_on": [
+        "S03"
+      ],
+      "acceptance": "Validate a changed candidate list against a complete region inventory, including new alternates and unmeasured loci. Preserve input order, explicit absent and zero states, and immutable versions. Require explicit source access to extend. Compare the completed review to a clean rerun.",
+      "owner": "scientific software",
+      "status": "implemented",
+      "evidence": [
+        "[Ordered requests and immutable extensions](../research/second-look/REVISIT.md)",
+        "[150,000 fresh decisions checked](../research/second-look/hg002-revisit.json)"
+      ]
+    },
+    {
+      "id": "S07",
+      "title": "Repeat a cohort review without hiding missing specimens",
+      "depends_on": [
+        "S06",
+        "C10"
+      ],
+      "acceptance": "Verify each specimen, denominator and snapshot. Compare per-specimen results and aggregate bounds with fresh enumeration. Permit an early aggregate decision only when every remaining assignment gives the same answer. Never use it for a complete list of specimens.",
+      "owner": "cohort engineering",
+      "status": "implemented",
+      "evidence": [
+        "[Local research roster and interval contract](../research/second-look/REVISIT.md#keep-the-cohort-intact)",
+        "[Synthetic cohort and finite enumeration. Native C10 integration remains open](../research/second-look/test_revisit.py)"
+      ]
+    },
+    {
+      "id": "S08",
+      "title": "Measure scientific impact at fixed review effort",
+      "depends_on": [
+        "S04",
+        "S06"
+      ],
+      "acceptance": "Use new specimens, frozen regions and a prespecified comparison with the strongest relevant caller and count screen. Report truth lost before selection, later losses, uncertain labels and final assessed recall at the same review load. Publish null and adverse results. Keep technical screen accuracy separate.",
+      "owner": "independent scientific reviewers",
+      "status": "in-progress",
+      "evidence": [
+        "[Frozen comparison and adverse synthetic control](../research/second-look/IMPACT.md)",
+        "[Scorer and S06 adapter. Independent study remains open](../research/second-look/impact.py)"
+      ]
+    },
+    {
+      "id": "S09",
+      "title": "Test transfer to a second scientific discipline",
+      "depends_on": [
+        "S04",
+        "S05"
+      ],
+      "acceptance": "Reproduce one approved recurring non-genomic task with its native units and quality rules. Compare exact repeat answers with the domain's standard tool and a simple saved table. Stop generalization if the shared model introduces semantic loss or extra cost without material value.",
+      "owner": "methods lead and an independent domain scientist",
+      "status": "in-progress",
+      "evidence": [
+        "[Synthetic distinct-night comparison](../research/second-look/ASTRONOMY.md)",
+        "[SQLite and saved-table checks. Independent survey use remains open](../research/second-look/test_astronomy.py)"
+      ]
+    },
+    {
+      "id": "S10",
+      "title": "Promote a reusable analysis interface only after independent reuse",
+      "depends_on": [
+        "S07",
+        "S09",
+        "U04"
+      ],
+      "acceptance": "Two independent integrations declare observation units, valid query changes, evidence dependencies and exact or unresolved results. Verify against fresh computations, mixed versions and interrupted runs. Publish resources and migration limits before proposing stable APIs.",
+      "owner": "SDK and release maintainers",
+      "status": "in-progress",
+      "evidence": [
+        "[Experimental replay checks and compatibility limits](../research/second-look/REVISIT.md#audit-a-saved-result)",
+        "[Two internal adapters. No API promotion](../research/second-look/audit.py)"
+      ]
     },
     {
       "id": "C01",

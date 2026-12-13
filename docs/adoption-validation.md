@@ -13,6 +13,13 @@ been recorded by creating this kit. The acceptance target remains
 This kit adds no publication gate. Independent participants and persona feedback
 are advisory adoption objectives; development and publication do not wait for their completion.
 
+For sequencing cores evaluating repeated reviews, use the separate
+[private six-workflow study](../research/second-look/FIELD_TRIAL.md).
+It keeps setup cost, unavailable sources, failed attempts, timed comparisons
+and verified offline answers separate. The [local comparison](../research/second-look/REPEAT_CHECK.md)
+uses a previously seen public specimen. Neither that result nor an invented
+rehearsal counts toward participant or return-visit targets.
+
 ## Before a session
 
 Copy [session.template.json](../examples/adoption/session.template.json) outside
@@ -88,6 +95,16 @@ unsupported filters or missing positions require fresh extraction. The fixture h
 four candidate records. Record the participant's own input shape and result checks
 without publishing genomic records. [Python/R/SQL examples](../examples/persisted-evidence/)
 provide optional downstream interfaces.
+
+### Optional follow-up for groups revisiting read quality
+
+If future questions involve higher base or mapping quality thresholds, the
+example projection above omits the necessary histograms. For the separate
+[Second Look research workflow](../research/second-look/README.md), use a named
+sample, a regional TSV with the full default fields and its receipt. A query
+over saved data must still include the histograms at export. Record whether
+the entire review can finish without access to the alignments. Keep this
+observation separate from the standard task and from publication gates.
 
 ## Task 2: builder external analyzer
 

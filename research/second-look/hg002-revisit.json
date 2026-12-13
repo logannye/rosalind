@@ -1,0 +1,101 @@
+{
+  "archive_sha256": "a3f7fdcf89659cd81cace034a9a0d9f4ec5c00652f89ac51fbe283c6f6286dca",
+  "audit": {
+    "archive_format": "rosalind.second-look.v1",
+    "archive_sha256": "a3f7fdcf89659cd81cace034a9a0d9f4ec5c00652f89ac51fbe283c6f6286dca",
+    "candidates_sha256": "9b0e6c1d9687d419dde41e5e4d7150102306e7e7ac9c89d9fe8fae568c52150e",
+    "changes": "candidate list, raised quality floors, depth, support, strand and fraction",
+    "domain": "snv",
+    "format": "rosalind.replay-audit.preview.v1",
+    "oracle": "direct BAM CIGAR traversal, REF from bound TSV or FASTA",
+    "policies_sha256": "0647c4abce9f637e3dc5e044c2a016d5142dcf02a11b21e572c3a2ccccbdf149",
+    "producer": {
+      "archive.py": "281ed570d2bc399dbf785a42c5837debd33c54b94a37f27537e5318009a9dc35",
+      "audit.py": "e663cebabbfaa8f8e082de6c758f3bd9d8864920d5e1c1ad728a11d0dd834c65",
+      "bounds.py": "116374169ad45e2c80b3a9f690522bb7083e93c52cf05df38e3637ac1e4fd17f",
+      "capture.py": "b04b1b35fb15bf54ec5f6c55e25c55eedb80159d4bef76bb3dffb634bc75067e",
+      "observations.py": "9c5afc6212c0a353afc1dbb8add66fb6881ce682a9f63e0cea25d07fffddcf64",
+      "provenance.py": "24b27091c52b8a1c318b6f41a65afc78f8ffce34e6c9d18031450b80c1ea39a3",
+      "pysam_evidence.py": "c90bf36db2ec7e91d0cb68deb2a84337e98b3a5548ea4ebd89dae0d586a62df0",
+      "remeasure.py": "b1f6dbc57dd280fc4af5c564449cba18462cac1a20943146e2d912fd4469635d",
+      "review.py": "25c98781403c6ab26bb53de8599d629c5b1afba9844ca21c53d1315c6049bd7b",
+      "revisit.py": "d396af42d48e855fced0cb9f85cfdf08098f2885aef2e53163a352738703d41a",
+      "screening.py": "71e9c62015c8ec5593fb0e877005c2b2462a345a7fff76b2cf7dd813024a9175"
+    },
+    "profile": {
+      "bq": 20,
+      "mapq": 20,
+      "sample": "HG002"
+    },
+    "raw": {
+      "bam_blake3": "0c58cfed752f75e0547d7b5d4d213b9306c322fa4bf43afebb0c2aa0305dbfee",
+      "claim_blake3": "bf2c35c42694d4bdc98c219f2a47ce5e641709412d9e9347d05f812ce3e333e3",
+      "fai_blake3": "1a72b0fe8569a9a0efee5cd123a29087293f3d976d50a1a0e897672710739f54",
+      "index_blake3": "8f077b7e121f433334a5b2cf970647b612b1f8fc28c238115382da218ebcfbbd",
+      "producer_version": "0.5.0",
+      "receipt_blake3": "79ad306361c1c1767298b166790adc2195eb9991a81efc9089073d5430294242",
+      "reference_blake3": "b9f6d9512a38c035fa880d01379bae169767f652e7831e1b7c44203ee17727e6",
+      "sample_mode": "named",
+      "subcommand": "analyze evidence",
+      "tsv_blake3": "4c1b8cbbee85d7255e69d51b7d69dceea69e0b68a50d8f62e955f89880107efb"
+    },
+    "report_sha256": "7f4be6d5bcb440f859c3f6d385a9c7ca045cbde568dfa8c6b75db2f46365afe1",
+    "result": {
+      "definitive": 150000,
+      "exact_counts": 82266,
+      "rows": 150000
+    },
+    "unit": "one callable read at one named-sample SNV"
+  },
+  "candidates_sha256": "9b0e6c1d9687d419dde41e5e4d7150102306e7e7ac9c89d9fe8fae568c52150e",
+  "code_sha256": {
+    "benchmarks/evidence/pysam_evidence.py": "c90bf36db2ec7e91d0cb68deb2a84337e98b3a5548ea4ebd89dae0d586a62df0",
+    "research/filter-sensitivity/bounds.py": "116374169ad45e2c80b3a9f690522bb7083e93c52cf05df38e3637ac1e4fd17f",
+    "research/filter-sensitivity/observations.py": "9c5afc6212c0a353afc1dbb8add66fb6881ce682a9f63e0cea25d07fffddcf64",
+    "research/filter-sensitivity/provenance.py": "24b27091c52b8a1c318b6f41a65afc78f8ffce34e6c9d18031450b80c1ea39a3",
+    "research/filter-sensitivity/remeasure.py": "b1f6dbc57dd280fc4af5c564449cba18462cac1a20943146e2d912fd4469635d",
+    "research/filter-sensitivity/validate_hg002.py": "a670f88bdfc348567acbb4257be8e05865b1c94185b9402bbd6e93f7539e4b50",
+    "research/second-look/PROTOCOL.md": "c23850b985e926958262d384a61fe699ba2e83495375bdd6306cc5a031d7198d",
+    "research/second-look/archive.py": "281ed570d2bc399dbf785a42c5837debd33c54b94a37f27537e5318009a9dc35",
+    "research/second-look/astronomy.py": "73a913ed0ac69b235252e488c2d687122d8db1033c3edc7328ba3ecbb3e1befa",
+    "research/second-look/audit.py": "e663cebabbfaa8f8e082de6c758f3bd9d8864920d5e1c1ad728a11d0dd834c65",
+    "research/second-look/capture.py": "b04b1b35fb15bf54ec5f6c55e25c55eedb80159d4bef76bb3dffb634bc75067e",
+    "research/second-look/cohort.py": "0ca311ff0477f918a8694255456813c2d640f2d1367a499d47636b54f9376b61",
+    "research/second-look/field_trial.py": "557d9a72c51a648437b7f386da4e93e5c9a1c40979fb93b17ab3fc7e14aef76a",
+    "research/second-look/impact.py": "8b1b89aeaf9a4074248d67a06ee6bd2eba4d6f5e4026c808822a38be5b98ce7f",
+    "research/second-look/policies.tsv": "0647c4abce9f637e3dc5e044c2a016d5142dcf02a11b21e572c3a2ccccbdf149",
+    "research/second-look/report.py": "9a53c7c2417f93ecfc1e9a636b92b31e1a481a7f5f4cda61c680da904cac7ea5",
+    "research/second-look/review.py": "25c98781403c6ab26bb53de8599d629c5b1afba9844ca21c53d1315c6049bd7b",
+    "research/second-look/revisit.py": "d396af42d48e855fced0cb9f85cfdf08098f2885aef2e53163a352738703d41a",
+    "research/second-look/schedules.py": "b7bbe2f49b338d8c32b752d792a4d9130ddab548946666a8940bd0b56dbc4ea3",
+    "research/second-look/screening.py": "71e9c62015c8ec5593fb0e877005c2b2462a345a7fff76b2cf7dd813024a9175",
+    "research/second-look/validate_panel.py": "cc938f91be436a8eeb855635bcce5651c285a0b17587209126c882ea5d4f8607",
+    "research/second-look/validate_repeat.py": "6495347c68d5938fec6fdb8cdcb32ab01bacf4998cc78d481bab27072ce98c17",
+    "research/second-look/validate_revisit.py": "193a6ec1f46454b4ce4e3e1398d4556f39adb7cfdc834653f45687070381c739",
+    "research/second-look/validate_schedules.py": "9d5cbde8b19d670ac27db60ab999f1ff7f6437b06c087a2ccff15503b4df3389"
+  },
+  "delta_bytes": 8449,
+  "final": {
+    "exact_counts": 82266,
+    "fail": 149913,
+    "pass": 87
+  },
+  "initial": {
+    "exact_counts": 81744,
+    "fail": 149874,
+    "pass": 68,
+    "unresolved": 58
+  },
+  "outputs_sha256": {
+    "decisions.tsv": "6bce691da30e7ccd4fa54672648bcc60c73352d0469a6c137231088fc967d07f",
+    "delta.json": "a6c25e10314ccb296f04d5e016fd801548ce0f7f7ffc92def8160ef9cd807f93",
+    "gaps.bed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "platform": "macOS-26.2-arm64-arm-64bit",
+  "python": "3.12.13",
+  "remeasured_positions": 58,
+  "replay_identical": true,
+  "requests": 30000,
+  "resolved": 58,
+  "scope": "Exposed single HG002 window, technical decisions only"
+}
